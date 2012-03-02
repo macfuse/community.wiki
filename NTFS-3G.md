@@ -2,7 +2,7 @@
 
 ## Installation
 
-Download and install the latest version of "FUSE for OS X" from [http://osxfuse.github.com](http://osxfuse.github.com). When installing "FUSE for OS X" make sure to select the "MacFUSE Compatibility Layer" option.
+Download and install the latest version of "FUSE for OS X" from [http://osxfuse.github.com](http://osxfuse.github.com). When installing "FUSE for OS X" make sure to select the "MacFUSE Compatibility Layer" option. More information about the MacFUSE compatibility layer can be found in the [[Frequently Asked Questions|FAQ]].
 
 "NTFS-3G for Mac OS X" - NTFS-3G 2010.10.2 - can be downloaded from this [blog post](http://macntfs-3g.blogspot.com/2010/10/ntfs-3g-for-mac-os-x-2010102.html) ("NTFS-3G for Mac OS X" blog). This is the most recent installer package for OS X. When installing NTFS-3G click the "Customize" button in the "Installation Type" section and deselect the "MacFUSE" option. MacFUSE is fully replaced by "FUSE for OS X".
 
@@ -20,10 +20,9 @@ To unistall "NTFS-3G for Mac OS X" open the "System Preferences" application, go
 
 ## Frequently Asked Questions
 
-**1. Why is NTFS-3G's write performance so poor with MacFUSE on OS
-X?**
+### 1. Why is NTFS-3G's write performance so poor with "FUSE for OS X"?
 
-The `ntfs-3g` program opens and does I/O to the block device `/dev/disk[number]` of the NTFS volume in question. OS X does not have a VM buffer cache for block devices when they are accessed in this way. That's the most overwhelming factor, because both metadata operations and file data I/O boil down to read/writes by NTFS-3G to the block device.
+The `ntfs-3g` program opens and does I/O to the block device `/dev/disk[number]` of the NTFS volume in question. OS X does not have a VM buffer cache for block devices when they are accessed in this way. That is the most overwhelming factor, because both metadata operations and file data I/O boil down to read/writes by NTFS-3G to the block device.
 
 Suppose we somehow automagically provided unified buffer caching for block devices by essentially making a disk look like a giant file. Even then, OS X and its buffer cache is really happy only when you do I/O that is in units of page size (4KB) and aligned on a page boundary. To get the most out of the I/O subsystem in OS X, `ntfs-3g` (or any other program for that matter) would really want to do I/O in multiples of 4KB.
 
@@ -31,12 +30,12 @@ For comparison, you should try writing to an NTFS disk image. You will see that 
 
 There are versions of NTFS-3G available that have additional user-space caching with drastically improved performance. See the ["NTFS-3G for Mac OS X" blog](http://macntfs-3g.blogspot.com/).
 
-**2. After installing NTFS-3G, my Boot Camp volume stopped showing up in the "Startup Disk" preference pane. I am devastated. Is reinstalling OS X, Boot Camp, and Windows the only recourse?**
+### 2. After installing NTFS-3G, my Boot Camp volume stopped showing up in the "Startup Disk" preference pane. I am devastated. Is reinstalling OS X, Boot Camp, and Windows the only recourse?
 
-Relax. The "Startup Disk" preference pane is simply filtering out (that is, not displaying) any mounted volumes that it doesn't consider bootable. Its definition of a Boot Camp volume includes that the mounted volume either be of type `msdos` or `ntfs` - this is hardcoded into the preference pane plugin. This doesn't mean your Boot Camp volume has become unbootable. It is merely not showing up in the graphical user interface. You can hold the "opt" key during startup and choose the Windows partition to boot from. You can also remount it (read-only) using the NTFS file system built into OS X and it should start showing up in "Startup Disk".
+Relax. The "Startup Disk" preference pane is simply filtering out (that is, not displaying) any mounted volumes that it does not consider bootable. Its definition of a Boot Camp volume includes that the mounted volume either be of type `msdos` or `ntfs` - this is hardcoded into the preference pane plugin. This does not mean your Boot Camp volume has become unbootable. It is merely not showing up in the graphical user interface. You can hold the "opt" key during startup and choose the Windows partition to boot from. You can also remount it (read-only) using the NTFS file system built into OS X and it should start showing up in "Startup Disk".
 
 
-**3. I am getting a timeout error every time I mount a NTFS formatted volume. What to do?**
+### 3. I am getting a timeout error every time I mount a NTFS formatted volume. What to do?
 
 You are probably running OS X 10.7 or later. See the "fuse_wait" section under "Known Issues" for more details and a workaround.
 
