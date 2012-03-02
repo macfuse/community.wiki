@@ -6,6 +6,20 @@ An easy-to-use installer package for the latest version of SSHFS can be download
 
 Note: This build of SSHFS is basen on the "FUSE for OS X" software, that is not contained in the installer package and has to be installed separatly. The latest release of "FUSE for OS X" can be downloaded from http://osxfuse.github.com.
 
+### Macfusion
+
+To use [Macfusion](http://macfusionapp.org/) with the newer "FUSE for OS X"-based version of SSHFS, put Macfusion in your Applications folder and run the following commands in Terminal. See **3.** under "Frequently Asked Questions" for more information as to why you might want to use Macfusion.
+
+    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/MacOS/
+    mv sshfs sshfs.orig
+    ln -s /usr/local/bin/sshfs sshfs
+
+To revert the changes and use the old MacFUSE-based version of SSHFS that ships with Macfusion, run:
+
+    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/MacOS/
+    mv -f sshfs.orig sshfs
+
+
 ## Uninstallation
 
 SSHFS does not come with an uninstaller. To manually remove SSHFS run the following commands in Terminal:
@@ -35,6 +49,10 @@ If you are developing a "FUSE for OS X" file system and you want to handle such 
 
 Yes, indeed. Remember that there really isn't an SSHFS "volume" per se: SSHFS just uses SFTP to provide an apparently local view of a remote _directory_. SFTP does not give you disk usage or availability for such a remote _directory_, so SSHFS does not really have a choice but to cook up some value.
 
-**3. I have found a bug in SSHFS. Where should I report it?**
+**3. Is there an graphical user interface for SSHFS that allows me to create favorites and store my passwords in Keychain?**
 
-Please open an "issue" in the the [issue tracker](https://github.com/osxfuse/sshfs/issues) of the SSHFS repository or post your findings in the [FUSE for OS X Google Group](https://groups.google.com/forum/#!forum/osxfuse-group).  
+"FUSE for OS X"-based versions of SSHFS can be used with [Macfusion](http://macfusionapp.org/). Macfusion is a graphical user interface that includes the MacFUSE-based file systems SSHFS and CurlFtpFS. It allows you to create favorites and to store your passwords in your Keychain. To set up Macfusion to use a "FUSE for OS X"-based version of SSHFS instead of the older MacFUSE-based one that is shipping with it, see section "Installation".    
+
+**4. I have found a bug in SSHFS. Where should I report it?**
+
+Please open an "issue" in the the [issue tracker](https://github.com/osxfuse/sshfs/issues) of the SSHFS repository or post your findings to the ["FUSE for OS X" Google Group](https://groups.google.com/forum/#!forum/osxfuse-group).  
