@@ -166,7 +166,7 @@ Use the `volname` command-line mount-time option.
 
 **5.1. I'm having problem (fill in problem here) compiling a FUSE file system in the "FUSE for OS X" environment. What to do?**
 
-Besides any other file-system-specific compile- or configure-time options, you may need to have `-D_FILE_OFFSET_BITS=64 -D_DARWIN_USE_64_BIT_INODE` in `CFLAGS` unless it is already there (`-D_DARWIN_USE_64_BIT_INODE` is only needed when targetting Mac OS X 10.5). Try something like:
+Besides any other file-system-specific compile- or configure-time options, you may need to have `-D_FILE_OFFSET_BITS=64 -D_DARWIN_USE_64_BIT_INODE` in `CFLAGS` unless it is already there (`-D_DARWIN_USE_64_BIT_INODE` is only needed when targeting Mac OS X 10.5). Try something like:
 
     CFLAGS="-D_FILE_OFFSET_BITS=64 -D_DARWIN_USE_64_BIT_INODE" ./configure --prefix=/usr/local
 
