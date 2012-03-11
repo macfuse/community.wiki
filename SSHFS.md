@@ -45,7 +45,7 @@ An example command line for this mode of operation could look like the following
 
 If you are developing a "FUSE for OS X" file system and you want to handle such scenarios better within your file system, you should consider mounting your file system with the `auto_cache` option. You also have the option of using the `fuse_purge_np()` library function directly, although it is likely to be overkill.
 
-### 2. SSHFS is not reporting the correct "disk space" for the remote "volume"? It seems to have 2000GB or some such number hardcoded.
+### 2. SSHFS is not reporting the correct "disk space" for the remote "volume"? It seems to have 1,07 TB (1000 GiB) or some such number hardcoded.
 
 Yes, indeed. Remember that there really is not an SSHFS "volume" per se: SSHFS just uses SFTP to provide an apparently local view of a remote _directory_. SFTP does not give you disk usage or availability for such a remote _directory_, so SSHFS does not really have a choice but to cook up some value.
 
