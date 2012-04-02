@@ -10,14 +10,14 @@ Note: This build of SSHFS is basen on the "FUSE for OS X" software, that is not 
 
 To use [Macfusion](http://macfusionapp.org/) with the newer "FUSE for OS X"-based version of SSHFS, put Macfusion in your Applications folder and run the following commands in Terminal. See 3. under "Frequently Asked Questions" for more information as to why you might want to use Macfusion.
 
-    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/MacOS/
-    mv sshfs sshfs.orig
-    ln -s /usr/local/bin/sshfs sshfs
+    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/Resources
+    mv sshfs-static sshfs-static.orig
+    ln -s /usr/local/bin/sshfs sshfs-static
 
 To revert the changes and use the old MacFUSE-based version of SSHFS that ships with Macfusion, run:
 
-    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/MacOS/
-    mv -f sshfs.orig sshfs
+    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/Resources
+    mv -f sshfs-static.orig sshfs-static
 
 
 ## Uninstallation
