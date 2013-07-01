@@ -2,7 +2,7 @@
 
 ## Installation
 
-Download and install the latest version of "FUSE for OS X" from [http://osxfuse.github.com](http://osxfuse.github.com). When installing "FUSE for OS X" make sure to select the "MacFUSE Compatibility Layer" option. More information about the MacFUSE compatibility layer can be found in the [[Frequently Asked Questions|FAQ]].
+Download and install the latest version of "FUSE for OS X" from [http://osxfuse.github.io](http://osxfuse.github.io). When installing "FUSE for OS X" make sure to select the "MacFUSE Compatibility Layer" option. More information about the MacFUSE compatibility layer can be found in the [[Frequently Asked Questions|FAQ]].
 
 "NTFS-3G for Mac OS X" - NTFS-3G 2010.10.2 - can be downloaded from this [blog post](http://macntfs-3g.blogspot.com/2010/10/ntfs-3g-for-mac-os-x-2010102.html) ("NTFS-3G for Mac OS X" blog). This is the most recent installer package for OS X. When installing NTFS-3G click the "Customize" button in the "Installation Type" section and deselect the "MacFUSE" option. MacFUSE is fully replaced by "FUSE for OS X".
 
