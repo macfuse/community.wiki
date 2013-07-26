@@ -4,5 +4,5 @@
 |- 
 |[[NTFS-3G for Mac OS X|NTFS-3G]] 
 |NTFS on OS X
-}
+|}
 
