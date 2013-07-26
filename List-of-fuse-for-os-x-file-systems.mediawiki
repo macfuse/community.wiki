@@ -1,7 +1,9 @@
-{| class="wikitable"
-|- [[SSHFS]] Hi || SSH File System
-|- [[NTFS-3G for Mac OS X|NTFS-3G]] || NTFS on OS X
-|}
+{|  [[SSHFS]] Hi 
+| SSH File System
+|- 
+[[NTFS-3G for Mac OS X|NTFS-3G]] 
+| NTFS on OS X
+}
 
 
 {| class="wikitable"
