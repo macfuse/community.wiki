@@ -2,3 +2,18 @@
 |- [[SSHFS]] || SSH File System
 |- [[NTFS-3G for Mac OS X|NTFS-3G]] || NTFS on OS X
 |}
+
+
+{| class="wikitable"
+| Orange
+| Apple
+| align="right"| 12,333.00
+|-
+| Bread
+| Pie
+| align="right"| 500.00
+|-
+| Butter
+| Ice cream
+| align="right"| 1.00
+|}
