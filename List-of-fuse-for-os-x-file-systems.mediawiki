@@ -7,5 +7,19 @@
 |- 
 |[[NTFS-3G for Mac OS X|NTFS-3G]] 
 |NTFS on OS X
-|}
+|-
+|[[procfs]]
+|
+|- 
+|[[AccessibilityFS]]
+| 
+|-
+|[[LoopbackFS]]
+|
+|-
+|[[SpotlightFS]]
+|
+|-
+|[[YouTubeFs]]
+|
 
