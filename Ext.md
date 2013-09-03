@@ -4,7 +4,7 @@
 
 **Note**: Make sure "MacFUSE Compatibility Layer" was selected when you installed OSXFuse.
 
-Download and install [FUSE-Ext2](http://sourceforge.net/projects/fuse-ext2/) - [Official Website](http://alperakcan.net/?open=projects&project=fuse-ext2).
+[Download and install FUSE-Ext2](http://sourceforge.net/projects/fuse-ext2/) - ([Official Website](http://alperakcan.net/?open=projects&project=fuse-ext2)).
 
 ## Usage ##
 
