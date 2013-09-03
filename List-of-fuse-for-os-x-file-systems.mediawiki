@@ -5,6 +5,9 @@
 |[[SSHFS]]  
 |SSH File System
 |- 
+|[[EXT]]  
+|EXT File System
+|- 
 |[[NTFS-3G for Mac OS X|NTFS-3G]] 
 |NTFS on OS X
 |-
