@@ -14,6 +14,7 @@ As a user, installing the "FUSE for OS X" software package will let you use any 
 ## Popular "FUSE for OS X" File Systems
 
 * [[SSHFS]]
+* [[EXT]]
 * [[NTFS-3G for Mac OS X|NTFS-3G]]
 
 ## "Fuse for OS X" File Systems in the Wild
