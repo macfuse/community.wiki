@@ -26,7 +26,7 @@ SSHFS does not come with an uninstaller. To manually remove SSHFS run the follow
 
     sudo rm /usr/local/bin/sshfs
     sudo rm /usr/local/share/man/man1/sshfs.1
-    pkgutil --forget com.github.osxfuse.pkg.SSHFS
+    sudo pkgutil --forget com.github.osxfuse.pkg.SSHFS
 
 
 ## Frequently Asked Questions
