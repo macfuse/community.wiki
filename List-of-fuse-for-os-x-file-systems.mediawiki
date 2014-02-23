@@ -8,7 +8,7 @@
 |[[EXT]]  
 |EXT File System
 |- 
-|[[NTFS-3G for Mac OS X|NTFS-3G]] 
+|[[NTFS-3G]] 
 |NTFS on OS X
 |-
 |[[procfs]]
