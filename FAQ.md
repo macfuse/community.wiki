@@ -9,7 +9,7 @@ If the question you have is not answered here, try posting it to the
 
 "FUSE for OS X" is software that allows you to write arbitrary file systems as user space applications. You can think of it as a library for easily developing OS X file systems. Another crude way to look at this would be to think of "FUSE for OS X" as something that makes OS X work like a _microkernel_ for the purpose of writing/running file systems.
 
-"FUSE for OS X" is a fully backwards compatible sucessor to [MacFUSE](http://code.google.com/p/macfuse/). MacFUSE is used by many applications but has not seen an official update since 2008. The latest release does not fully support Mac OS X 10.6 and will not work at all on OS X 10.7 and later versions. The OSXFUSE project has sprung from the [MacFUSE Google Group](https://groups.google.com/forum/#!forum/macfuse) in order to continue the work on FUSE for OS X. See question 1.3 for information about the "MacFUSE Compatibility Layer".
+"FUSE for OS X" is a fully backwards compatible successor to [MacFUSE](http://code.google.com/p/macfuse/). MacFUSE is used by many applications but has not seen an official update since 2008. The latest release does not fully support Mac OS X 10.6 and will not work at all on OS X 10.7 and later versions. The OSXFUSE project has sprung from the [MacFUSE Google Group](https://groups.google.com/forum/#!forum/macfuse) in order to continue the work on FUSE for OS X. See question 1.3 for information about the "MacFUSE Compatibility Layer".
 
 "FUSE for OS X" has two major components: an in-kernel loadable file system and a user-space library (`libosxfuse`). The in-kernel file system is specific to OS X and is *not* based on Linux FUSE. (Some of its code is based on the FreeBSD implementation of FUSE.) The user-space library (`libosxfuse`), which provides the developer-visible FUSE API, has numerous OS X specific extensions and features.
 
@@ -32,13 +32,13 @@ The `osxfusefs.fs` bundle in turn contains most of the core "FUSE for OS X" soft
 * OSXFUSE auto-update mechanism `autoinstall-osxfuse-core`
 * OSXFUSE uninstall script `uninstall-osxfuse-core`
 
-See question 2.3 for instructions on how to unistall "FUSE for OS X".
+See question 2.3 for instructions on how to uninstall "FUSE for OS X".
 
 ### 1.3. What is the "MacFUSE compatibility layer"? Do I need it?
 
 The "FUSE for OS X" software contains a compatibility layer for file systems that have been built for MacFUSE. You will need this compatibility layer, if you plan on using MacFUSE file systems like "NTFS-3G for Mac OS X" or TrueCrypt with "FUSE for OS X". 
 
-By default the MacFUSE compatibility layer is not installed. To install it, select the option "MacFUSE Compatibility Layer" in section "Installation Type" when installing "FUSE for OS X". If "FUSE for OS X" has been installed without the compatibility layer, run the installer again. As a result of installing the compatibility layer, MacFUSE will automaticall be uninstalled - in case it is installed.
+By default the MacFUSE compatibility layer is not installed. To install it, select the option "MacFUSE Compatibility Layer" in section "Installation Type" when installing "FUSE for OS X". If "FUSE for OS X" has been installed without the compatibility layer, run the installer again. As a result of installing the compatibility layer, MacFUSE will automatically be uninstalled - in case it is installed.
 
 [ [[OSXFUSE_MacFUSE_Compatibility_Layer.png|align=center|height=150px]]](OSXFUSE_MacFUSE_Compatibility_Layer.png)
 
@@ -73,7 +73,7 @@ With this context, even if "it happened right after/only when you installed 'FUS
 
 If you remain convinced that your woes are "FUSE for OS X"'s fault, please provide more information.
 
-Note: "FUSE for OS X" refers to the official version that can be downloaded from this web site. Everything here should generally apply to other repackagings/redistributions of "FUSE for OS X", but they are not officially supported.
+Note: "FUSE for OS X" refers to the official version that can be downloaded from this web site. Everything here should generally apply to other repackagings/redistributionss of "FUSE for OS X", but they are not officially supported.
 
 ## 2. Install/Uninstall Questions
 
@@ -100,12 +100,12 @@ You can keep the "FUSE for OS X" preference pane around should you decide to ins
 
 In System Preferences, control-click (right-click) on the "FUSE for OS X" icon and you will see "Remove ..." as an action.
 
-Note: If you had the "Show Beta Versions" button checked in the "FUSE for OS X" preference pane, you will have a property list file remaining at: `/Library/Preferences/com.github.osxfuse.plist`. To remove it, you should uncheck the button before you remove the preference pane as described above.
+Note: If you had the "Show Beta Versions" button checked in the "FUSE for OS X" preference pane, you will have a property list file remaining at: `/Library/Preferences/com.github.osxfuse.plist`. To remove it, you should un-check the button before you remove the preference pane as described above.
 
 ### 2.4. Am I required to reboot my system after installing or updating "FUSE for OS X"? Why?
 
 No, you are not required but highly recommended to do so. See
-[this blog post](http://www.osxbook.com/blog/2009/03/02/why-macfuse-installation-recommends-a-reboot/) about MacFUSE that applys to "FUSE for OS X", too, for more details.
+[this blog post](http://www.osxbook.com/blog/2009/03/02/why-macfuse-installation-recommends-a-reboot/) about MacFUSE that applies to "FUSE for OS X", too, for more details.
 
 ### 2.5. I am using some software that needs an old/deprecated version of "FUSE for OS X". I do not see that version available on the web site. What to do?
 
@@ -190,5 +190,3 @@ Besides any other file-system-specific compile- or configure-time options, you m
     CFLAGS="-D_FILE_OFFSET_BITS=64 -D_DARWIN_USE_64_BIT_INODE" ./configure --prefix=/usr/local
 
 "FUSE for OS X" installs a `fuse.pc` file in `/usr/local/lib/pkgconfig/`. This, in conjunction with the `pkg-config` program, will automatically cause `-D_FILE_OFFSET_BITS=64 -D_DARWIN_USE_64_BIT_INODE` to be included in `CFLAGS`. If your particular installation of `pkg-config` (say, through MacPorts) does not look under `/usr/local/lib/pkgconfig/` by default, you can set the environment variable `PKG_CONFIG_PATH` to `/usr/local/lib/pkgconfig`.
-
-
