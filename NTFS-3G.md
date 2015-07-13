@@ -10,7 +10,25 @@ Install latest "NTFS-3G" from Homebrew by opening a Terminal prompt and entering
 
     brew install homebrew/fuse/ntfs-3g
 
+Link NTFS-3G to boot after temporary disabling rootless. In a Terminal prompt:
+
+    sudo nvram boot-args="rootless=0"
+    [reboot]
+    sudo mv /sbin/mount_ntfs /sbin/mount_ntfs.original
+    sudo ln -s /usr/local/sbin/mount_ntfs /sbin/mount_ntfs
+    sudo nvram boot-args="rootless=1"
+    [reboot]
+
 ## Uninstallation
+
+To unlink NTFS-3G to boot, open a Terminal prompt and enter the following:
+
+    sudo nvram boot-args="rootless=0"
+    [reboot]
+    sudo rm /sbin/mount_ntfs
+    sudo mv /sbin/mount_ntfs.original /sbin/mount_ntfs
+    sudo nvram boot-args="rootless=1"
+    [reboot]
 
 To uninstall "NTFS-3G", open a Terminal prompt and enter the following:
 
