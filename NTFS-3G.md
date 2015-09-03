@@ -10,14 +10,12 @@ Install latest "NTFS-3G" from Homebrew by opening a Terminal prompt and entering
 
     brew install homebrew/fuse/ntfs-3g
 
-Link NTFS-3G to boot after temporary disabling rootless. In a Terminal prompt:
+Link NTFS-3G to the system location. In a Terminal prompt:
 
-    sudo nvram boot-args="rootless=0"
-    [reboot]
     sudo mv /sbin/mount_ntfs /sbin/mount_ntfs.original
     sudo ln -s /usr/local/sbin/mount_ntfs /sbin/mount_ntfs
-    sudo nvram boot-args="rootless=1"
-    [reboot]
+
+(If using El Capitan, [System Integrity Protection's `fs` role will first need to be disabled](https://www.reddit.com/r/osx/comments/3hv3kk/update_on_rootless_the_configuration_mechanism/).)
 
 ## Uninstallation
 
