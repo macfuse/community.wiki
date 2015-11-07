@@ -4,7 +4,7 @@
 
 An easy-to-use installer package for the latest version of SSHFS can be downloaded from the SSHFS repository's [download section](https://github.com/osxfuse/sshfs/releases). The package installs a self-contained (as in "does not depend on external libraries") version of SSHFS. It supports Mac OS X 10.5 (Intel, PowerPC) and later. 
 
-Note: This build of SSHFS is based on the "FUSE for OS X" software, that is not contained in the installer package and has to be installed separately. The latest release of "FUSE for OS X" can be downloaded from http://osxfuse.github.com.
+Note: This build of SSHFS is based on the "FUSE for OS X" software, that is not contained in the installer package and has to be installed separately. The latest release of "FUSE for OS X" can be downloaded from http://osxfuse.github.io.
 
 ### Macfusion
 
