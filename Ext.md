@@ -2,7 +2,9 @@
 
 ## Installation ##
 
-**Note**: Make sure "MacFUSE Compatibility Layer" was selected when you installed OSXFuse.
+**Note**: that FUSE-Ext2 [has some issues](https://github.com/alperakcan/fuse-ext2/issues/10) with OSX 10.11 "El Capitan".
+
+**Note #2**: Make sure "MacFUSE Compatibility Layer" was selected when you installed OSXFuse.
 
 [Download and install FUSE-Ext2](https://github.com/alperakcan/fuse-ext2) - ([Official Website](http://alperakcan.net/?open=projects&project=fuse-ext2)).
 
