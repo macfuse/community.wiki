@@ -15,7 +15,10 @@ Link NTFS-3G to the system location. In a Terminal prompt:
     sudo mv /sbin/mount_ntfs /sbin/mount_ntfs.original
     sudo ln -s /usr/local/sbin/mount_ntfs /sbin/mount_ntfs
 
-(If using El Capitan, [System Integrity Protection's `fs` role will first need to be disabled](https://www.reddit.com/r/osx/comments/3hv3kk/update_on_rootless_the_configuration_mechanism/).)
+NOTE! If using El Capitain, use the latest build of OSXfuse (3.1.0 or higher) to avoid System integrity Protection issues
+https://github.com/osxfuse/osxfuse/releases
+
+(Otherwise on OSXfuse 2.8.3? If using El Capitan, [System Integrity Protection's `fs` role will first need to be disabled](https://www.reddit.com/r/osx/comments/3hv3kk/update_on_rootless_the_configuration_mechanism/).)
 
 ## Uninstallation
 
