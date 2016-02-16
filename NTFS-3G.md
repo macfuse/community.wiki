@@ -2,36 +2,17 @@
 
 ## Installation
 
-Download and install the latest version of "FUSE for OS X" from [http://osxfuse.github.io](http://osxfuse.github.io). When installing "FUSE for OS X" make sure to select the "MacFUSE Compatibility Layer" option. More information about the MacFUSE compatibility layer can be found in the [[Frequently Asked Questions|FAQ]].
+Download and install the latest release of FUSE for OS X from [http://osxfuse.github.io](http://osxfuse.github.io). You will need at least version 3.x.
 
 If you don't have it yet, install "Homebrew" as described on http://brew.sh/.
 
-Install latest "NTFS-3G" from Homebrew by opening a Terminal prompt and entering the following:
+Install latest NTFS-3G from Homebrew by opening a Terminal prompt and entering the following:
 
     brew install homebrew/fuse/ntfs-3g
 
-Link NTFS-3G to the system location. In a Terminal prompt:
-
-    sudo mv /sbin/mount_ntfs /sbin/mount_ntfs.original
-    sudo ln -s /usr/local/sbin/mount_ntfs /sbin/mount_ntfs
-
-NOTE! If using El Capitain, use the latest build of OSXfuse (3.1.0 or higher) to avoid System integrity Protection issues
-https://github.com/osxfuse/osxfuse/releases
-
-(Otherwise on OSXfuse 2.8.3? If using El Capitan, [System Integrity Protection's `fs` role will first need to be disabled](https://www.reddit.com/r/osx/comments/3hv3kk/update_on_rootless_the_configuration_mechanism/).)
-
 ## Uninstallation
 
-To unlink NTFS-3G to boot, open a Terminal prompt and enter the following:
-
-    sudo nvram boot-args="rootless=0"
-    [reboot]
-    sudo rm /sbin/mount_ntfs
-    sudo mv /sbin/mount_ntfs.original /sbin/mount_ntfs
-    sudo nvram boot-args="rootless=1"
-    [reboot]
-
-To uninstall "NTFS-3G", open a Terminal prompt and enter the following:
+To uninstall NTFS-3G, open a Terminal prompt and enter the following:
 
     brew uninstall ntfs-3g
 
