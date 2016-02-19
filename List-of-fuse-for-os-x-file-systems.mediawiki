@@ -31,3 +31,7 @@
 |-
 |[[Codex VFS]]
 |
+|-
+|[[CryFS]]
+|Encrypts your Dropbox
+|}
