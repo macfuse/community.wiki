@@ -33,7 +33,7 @@ Even though you have installed NFTS-3G, newly connected NTFS volumes will still 
 
 On OS X El Capitan files in the `/sbin` directory are protected from being tampered with by a new security feature called System Integrity Protection (SIP). SIP does not protect you against the security thread outlined above.
 
-To replace `/sbin/mount_ntfs` with the version provided by NTFS-3G you will need to reboot your Mac in recovery mode before proceeding. See https://support.apple.com/de-de/HT201314 for details on how to start the recovery system.
+To replace `/sbin/mount_ntfs` with the version provided by NTFS-3G you will need to reboot your Mac in recovery mode before proceeding. See https://support.apple.com/en-us/HT201314 for details on how to start the recovery system.
 
 Once in recovery mode open a new Terminal window from the Utilities menu.
 
