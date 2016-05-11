@@ -33,7 +33,7 @@ Write support is disabled by default, to enable write functionality for all volu
 
 ### Alternate instructions if installed from binary ###
 
-If you installed `fuse-ext2` in some other way, like from a [.dmg file you got off the back of a github repo](https://github.com/alperakcan/fuse-ext2/issues/10#issuecomment-207086669), you may need to edit the `fuse-ext2.util` file manually. (Note: this is not an endorsement of that or any other 3rd-party binary distributions of fuse-ext. Please use common sense when if you choose to install an unsigned, unknown binary from the internet.)
+If you installed `fuse-ext2` in some other way, like from a [.dmg file you got off the back of a github repo](https://github.com/alperakcan/fuse-ext2/issues/10#issuecomment-207086669), you may need to edit the `fuse-ext2.util` file manually. (Note: this is not an endorsement of that or any other 3rd-party binary distributions of fuse-ext2. Please use common sense if you choose to install an unsigned, unknown binary from the internet.)
 
 First, find the file. On some systems it may be found at `/Library/Filesystems/fuse-ext2.fs/fuse-ext2.util`. Otherwise, you can find it using this command:
 
