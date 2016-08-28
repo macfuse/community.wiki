@@ -21,7 +21,7 @@ debug: noisy debug output
 $ mount -t fuse-ext2 /dev/sda2 /mnt/sda2
 ```
 
-> Altough, write support is available (and it is pretty stable) please do not mount your filesystems with write support unless you do not have anything to loose.
+> Altough, write support is available (and it is pretty stable) please do not mount your filesystems with write support unless you do not have anything to lose.
 
 ## Write Support ##
 
