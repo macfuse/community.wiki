@@ -33,8 +33,8 @@
 |
 |-
 |[[CryFS]]
-|Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored as one or tens of thousands of evenly sized chunk files.  Its own (encrypted) database is used to map directories and files to the chunk files on the underlying filesystem, an indirection that makes some operations relatively slow, but provides superior obfuscation of the sizes of the files stored and the hierarchy they are stored in. https://github.com/rfjakob/gocryptfs and https://www.cryfs.org/
+|Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored as one or tens of thousands of evenly sized chunk files.  Its own (encrypted) database is used to map directories and files to the chunk files on the underlying filesystem, an indirection that makes some operations relatively slow, but provides superior obfuscation of the sizes of the files stored and the hierarchy they are stored in. https://www.cryfs.org/ and https://github.com/rfjakob/gocryptfs
 |-
 |[[gocryptfs]]
-|Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored in its own encrypted file.  File and directory names are also encrypted.  Directory hierarchy, file sizes and POSIX file attributes are not obfuscated. Relatively fast. macOS support is still experimental as of v1.2. https://github.com/cryfs/cryfs and https://nuetzlich.net/gocryptfs/
+|Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored in its own encrypted file.  File and directory names are also encrypted.  Directory hierarchy, file sizes and POSIX file attributes are not obfuscated. Relatively fast. macOS support is still experimental as of v1.2. https://nuetzlich.net/gocryptfs/ and https://github.com/cryfs/cryfs
 |}
