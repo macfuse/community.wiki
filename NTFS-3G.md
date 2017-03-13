@@ -41,8 +41,8 @@ Once in recovery mode open a new Terminal window from the Utilities menu.
 
 To replace Apple's NTFS mount tool with the one provided by NTFS-3G execute the following commands in Terminal. This will back up the original mount tool to `/Volumes/Macintosh HD/sbin/mount_ntfs.orig`.
 
-    mv "/Volumes/Macintosh HD/sbin/mount_ntfs" "/Volumes/Macintosh HD/sbin/mount_ntfs.orig"
-    ln -s "/Volumes/Macintosh HD/usr/local/sbin/mount_ntfs" "/Volumes/Macintosh HD/sbin/mount_ntfs"
+    sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs" "/Volumes/Macintosh HD/sbin/mount_ntfs.orig"
+    sudo ln -s /usr/local/sbin/mount_ntfs "/Volumes/Macintosh HD/sbin/mount_ntfs"
 
 ## Uninstallation
 
