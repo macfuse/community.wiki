@@ -5,10 +5,10 @@ By default, osxfuse limits volume access to the user that mounted the volume. No
 With `allow_other`, the volume will be accessible normally to all users, but usual permission checks will of course apply. Note that `allow_other` is a privileged option in that it can only be used by either the superuser or by a user belonging to the "osxfuse Admin" group. When osxfuse loads in the kernel, it sets this group's ID to be that of the admin group on Mac OS X. The superuser can view or change this ID through the `sysctl` interface (note that osxfuse allows you to set any group ID you specify, even those that do not exist):
 
 ```
-$ sudo sysctl macfuse.tunables.admin_group # get
-macfuse.tunables.admin_group: 80
-$ sudo sysctl -w macfuse.tunables.admin_group=81 # set
-macfuse.tunables.admin_group: 80 -> 81
+$ sudo sysctl vfs.generic.osxfuse.tunables.admin_group # get
+vfs.generic.osxfuse.tunables.admin_group: 80
+$ sudo sysctl -w vfs.generic.osxfuse.tunables.admin_group=81 # set
+vfs.generic.osxfuse.tunables.admin_group: 80 -> 81
 ```
 
 ### allow_recursion
