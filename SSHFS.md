@@ -6,6 +6,12 @@ An easy-to-use installer package for the latest version of SSHFS can be download
 
 Note: This build of SSHFS is based on the "FUSE for OS X" software, that is not contained in the installer package and has to be installed separately. The latest release of "FUSE for OS X" can be downloaded from http://osxfuse.github.io.
 
+After the installation user has to create a folder, mount point, on his host machines.
+Then in terminal execute the command:
+sshfs username@server:/<path on server>/ ~/<path to mount point>.
+
+Navigate to the previous created folder (mount point). Folder icon should have changed and the folder is now containing the files and folders of the remote machine.
+
 ### Macfusion
 
 To use [Macfusion](http://macfusionapp.org/) with the newer "FUSE for OS X"-based version of SSHFS, put Macfusion in your Applications folder and run the following commands in Terminal. See 3. under "Frequently Asked Questions" for more information as to why you might want to use Macfusion.
