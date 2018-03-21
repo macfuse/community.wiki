@@ -9,7 +9,7 @@ Note: This build of SSHFS is based on the "FUSE for OS X" software, that is not 
 After the installation user has to create a folder, mount point, on his host machines.
 Then in terminal execute the command:
 
-sshfs username@server:/path on server/ ~/path to mount point.
+> sshfs username@server:/path on server/ ~/path to mount point.
 
 Navigate to the previous created folder (mount point). Folder icon should have changed and the folder is now containing the files and folders of the remote machine.
 
