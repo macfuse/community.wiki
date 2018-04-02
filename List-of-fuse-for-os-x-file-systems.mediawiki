@@ -43,4 +43,7 @@
 |-
 |[https://moosefs.com/download/ MooseFS]
 |Client for distributed POSIX compatible file system
+|-
+|[https://bitbucket.org/agalanin/fuse-zip fuse-zip]
+|Mount zip files, even write to them
 |}
