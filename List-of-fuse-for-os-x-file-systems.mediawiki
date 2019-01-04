@@ -48,5 +48,5 @@
 |Mount zip files, even write to them
 |-
 |[https://juicefs.com/ JuiceFS]
-|A file system using object storage services as the backend. It's designed to be POSIX compatible, with fast implementation for common operations like ls, grep, find, etc.
+|A file system using object storage services as the backend. It's designed to be POSIX compatible, with fast implementation for common operations like ls, grep, find, etc. Compression is enabled by default using zstd and encryption can be enabled on demand.
 |}
