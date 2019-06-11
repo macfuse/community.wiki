@@ -15,7 +15,7 @@ $ fuse-ext2 <device|image> <mountpoint> [-o option[,...]]
 options:
 ro   : mount read only
 force: mount read/write
-allow_others: allow other users to access
+allow_other: allow other users to access
 debug: noisy debug output
 
 $ mount -t fuse-ext2 /dev/sda2 /mnt/sda2
