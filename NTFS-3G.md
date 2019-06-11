@@ -44,6 +44,11 @@ To replace Apple's NTFS mount tool with the one provided by NTFS-3G execute the 
     sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs" "/Volumes/Macintosh HD/sbin/mount_ntfs.orig"
     sudo ln -s /usr/local/sbin/mount_ntfs "/Volumes/Macintosh HD/sbin/mount_ntfs"
 
+APFS volumes will need to be unlocked to install `mount_ntfs`. Let's assume that `Macintosh HD` is identified as `disk1s1`.
+
+    diskutil list
+    diskutil apfs unlockVolume disk1s1
+
 ## Uninstallation
 
 To uninstall NTFS-3G, open a Terminal prompt and enter the following:
