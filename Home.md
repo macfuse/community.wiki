@@ -1,4 +1,3 @@
-# Home
 
 "FUSE for OS X" allows you to extend OS X's native file handling capabilities via third-party file systems. It is a successor to [MacFUSE](http://code.google.com/p/macfuse/), which has been used as a software building block by dozens of products, but is no longer being maintained.
 
