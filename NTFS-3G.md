@@ -27,7 +27,7 @@ Even though you have installed NTFS-3G, newly connected NTFS volumes will still 
 
 **It is important that you understand the security implications of what you are about to do. The mount tool is executed with root permissions. This means that NTFS-3G's mount tool will be executed with root permissions, too. Due to the way Homebrew installs software packages, NTFS-3G's mount tool is not protected from being tampered with by unprivileged attackers, essentially giving those attackers root access to your Mac. This is a major security risk. You have been warned.**
 
-See the guide for macOS 10.15 - Catalina
+[See the guide for macOS 10.15 - Catalina](#auto-mount-ntfs-volumes-in-read-write-mode-on-macos-1015-catalina)
 
 ---
 
