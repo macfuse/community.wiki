@@ -6,7 +6,7 @@ An easy-to-use installer package for the latest version of SSHFS can be download
 
 Note: This build of SSHFS is based on the "FUSE for OS X" software, that is not contained in the installer package and has to be installed separately. The latest release of "FUSE for OS X" can be downloaded from http://osxfuse.github.io.
 
-After the installation user has to create a folder, mount point, on his host machines.
+After the installation user has to create a folder, mount point, on their host machines.
 Then in terminal execute the command:
 
     sshfs username@server:/path-on-server/ ~/path-to-mount-point
