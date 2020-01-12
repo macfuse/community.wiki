@@ -19,7 +19,7 @@ Install NTFS-3G from Homebrew by opening a Terminal and entering the following c
 After installing NTFS-3G you can manually mount NTFS volumes in read-write mode by executing the following commands in Terminal. Replace `/dev/disk1s1` with the actual NTFS partition you want to mount. You can find the partition name using `diskutil list`.
 
     sudo mkdir /Volumes/NTFS
-    sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -olocal -oallow_other
+    sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -olocal -oallow_other -o auto_xattr
 
 ### Auto-mount NTFS volumes in read-write mode
 
@@ -89,7 +89,7 @@ To restore Apple's NTFS mount tool execute the following command in Terminal.
 - Unlock this volume with command `diskutil apfs unlockVolume disk2s1`
 - Go to system folder `sbin` with command `cd "/Volumes/Macintosh HD/sbin"`
 - Backup apple original mount_ntfs use command `mv mount_ntfs mount_ntfs.orig`
-- Set NTFS 3G as default mount_ntfs with command `ln -s /usr/local/sbin/mount_ntfs mount_ntfs`
+- Set NTFS 3G as default mount_ntfs with command `ln -s "/Volumes/Macintosh HD/usr/local/sbin/mount_ntfs" mount_ntfs`
 - You can re-enable SIP with command `csrutil enable`
 - Reboot to normal mac
 
