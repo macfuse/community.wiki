@@ -18,6 +18,9 @@ Install NTFS-3G from Homebrew by opening a Terminal and entering the following c
 
 After installing NTFS-3G you can manually mount NTFS volumes in read-write mode by executing the following commands in Terminal. Replace `/dev/disk1s1` with the actual NTFS partition you want to mount. You can find the partition name using `diskutil list`.
 
+    # unmount if necessary
+    sudo diskutil unmount /dev/disk1
+    # mount with ntfs-3g
     sudo mkdir /Volumes/NTFS
     sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -olocal -oallow_other -o auto_xattr
 
