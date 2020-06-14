@@ -14,7 +14,9 @@ Then, if you don't have it yet, install the package manager "Homebrew" as descri
 
 Install NTFS-3G from Homebrew by opening a Terminal and entering the following command.
 
+```sh
 brew install ntfs-3g
+```
 
 After installing NTFS-3G you can manually mount NTFS volumes in read-write mode by executing the following commands in Terminal. Replace `/dev/disk1s1` with the actual NTFS partition you want to mount. You can find the partition name using `diskutil list`.
 
@@ -23,7 +25,9 @@ After installing NTFS-3G you can manually mount NTFS volumes in read-write mode 
 sudo diskutil unmount /dev/disk1
 # mount with ntfs-3g
 sudo mkdir /Volumes/NTFS
-sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -olocal -oallow_other -o auto_xattr
+sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -o local -o allow_other -o auto_xattr -o auto_cache
+# alternatively...
+sudo /usr/local/bin/mount_ntfs /dev/disk1s1 /Volumes/NTFS
 ```
 
 ### Auto-mount NTFS volumes in read-write mode
@@ -86,7 +90,6 @@ To restore Apple's NTFS mount tool execute the following command in Terminal.
 sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs.orig" "/Volumes/Macintosh HD/sbin/mount_ntfs"
 ```
 
-
 ---
 
 ### Auto-mount NTFS volumes in read-write mode on macOS 10.15 Catalina
@@ -119,3 +122,12 @@ For comparison, you should try writing to an NTFS disk image. You will see that 
 ### 2. After installing NTFS-3G, my Boot Camp volume stopped showing up in the "Startup Disk" preference pane. Is reinstalling macOS, Boot Camp, and Windows the only recourse?
 
 Relax. The "Startup Disk" preference pane is simply filtering out (that is, not displaying) any mounted volumes that it does not consider bootable. Its definition of a Boot Camp volume includes that the mounted volume either be of type `msdos` or `ntfs` - this is hardcoded into the preference pane plugin. This does not mean your Boot Camp volume has become unbootable. It is merely not showing up in the graphical user interface. You can hold the "opt" key during startup and choose the Windows partition to boot from. You can also remount it (read-only) using the NTFS file system built into macOS and it should start showing up in "Startup Disk".
+
+### 3. I don't like the AppleDouble `._` files on my NTFS drive. Can I turn that off?
+
+Yes! There are actually two approaches to removing them:
+* You can add `-o noappledouble` to forcibly turn off access to these files. This is preferable for removable drives, since permissions don't really matter.
+* You can remove the `auto_xattr` part from the mount options and replace it with `streams_interface=openxattr`. This completely opens up the NTFS streams interface for storing extended attributes, so AppleDouble files are no longer required. (If your ntfs-3g is built with `--enable-extra`, you can actually [map Windows users onto Unix permissions](https://www.mankier.com/8/ntfsusermap) and use it like a normal drive.)
+
+**Note:** AppleDouble files are meant for storing extended attributes like advanced ACL permissions when there is none. If you turn it off without an adequate xattr mechanism, [stuff can fail](https://github.com/osxfuse/osxfuse/issues/519).
+
