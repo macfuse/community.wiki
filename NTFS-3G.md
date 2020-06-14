@@ -129,5 +129,7 @@ Yes! There are actually two approaches to removing them:
 * You can add `-o noappledouble` to forcibly turn off access to these files. This is preferable for removable drives, since permissions don't really matter.
 * You can remove the `auto_xattr` part from the mount options and replace it with `streams_interface=openxattr`. This completely opens up the NTFS streams interface for storing extended attributes, so AppleDouble files are no longer required. (If your ntfs-3g is built with `--enable-extra`, you can actually [map Windows users onto Unix permissions](https://www.mankier.com/8/ntfsusermap) and use it like a normal drive.)
 
+The `mount_ntfs` script comes with its own bunch of default options that you can change.
+
 **Note:** AppleDouble files are meant for storing extended attributes like advanced ACL permissions when there is none. If you turn it off without an adequate xattr mechanism, [stuff can fail](https://github.com/osxfuse/osxfuse/issues/519).
 
