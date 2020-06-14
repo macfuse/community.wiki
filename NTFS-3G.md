@@ -14,15 +14,17 @@ Then, if you don't have it yet, install the package manager "Homebrew" as descri
 
 Install NTFS-3G from Homebrew by opening a Terminal and entering the following command.
 
-    brew install ntfs-3g
+brew install ntfs-3g
 
 After installing NTFS-3G you can manually mount NTFS volumes in read-write mode by executing the following commands in Terminal. Replace `/dev/disk1s1` with the actual NTFS partition you want to mount. You can find the partition name using `diskutil list`.
 
-    # unmount if necessary
-    sudo diskutil unmount /dev/disk1
-    # mount with ntfs-3g
-    sudo mkdir /Volumes/NTFS
-    sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -olocal -oallow_other -o auto_xattr
+```bash
+# unmount if necessary
+sudo diskutil unmount /dev/disk1
+# mount with ntfs-3g
+sudo mkdir /Volumes/NTFS
+sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -olocal -oallow_other -o auto_xattr
+```
 
 ### Auto-mount NTFS volumes in read-write mode
 
@@ -46,19 +48,25 @@ Once in recovery mode open a new Terminal window from the Utilities menu.
 
 If volume is APFS, then it will need to be unlocked to install `mount_ntfs`. Let's assume that `Macintosh HD` is identified as `disk1s1`.
 
-    diskutil list
-    diskutil apfs unlockVolume disk1s1
+```sh
+diskutil list
+diskutil apfs unlockVolume disk1s1
+```
 
 To replace Apple's NTFS mount tool with the one provided by NTFS-3G execute the following commands in Terminal. This will back up the original mount tool to `/Volumes/Macintosh HD/sbin/mount_ntfs.orig`.
 
-    sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs" "/Volumes/Macintosh HD/sbin/mount_ntfs.orig"
-    sudo ln -s /usr/local/sbin/mount_ntfs "/Volumes/Macintosh HD/sbin/mount_ntfs"
+```sh
+sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs" "/Volumes/Macintosh HD/sbin/mount_ntfs.orig"
+sudo ln -s /usr/local/sbin/mount_ntfs "/Volumes/Macintosh HD/sbin/mount_ntfs"
+```
 
 ## Uninstallation
 
 To uninstall NTFS-3G, open a Terminal prompt and enter the following:
 
-    brew uninstall ntfs-3g
+```sh
+brew uninstall ntfs-3g
+```
 
 If you have replaced Apple's NTFS mount tool `/sbin/mount_ntfs` with the one provided by NTFS-3G to auto-mount NTFS volumes in read-write mode you will need to restore the original mount tool. 
 
@@ -74,7 +82,9 @@ Once in recovery mode open a new Terminal window from the Utilities menu.
 
 To restore Apple's NTFS mount tool execute the following command in Terminal.
 
-    sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs.orig" "/Volumes/Macintosh HD/sbin/mount_ntfs"
+```sh
+sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs.orig" "/Volumes/Macintosh HD/sbin/mount_ntfs"
+```
 
 
 ---
