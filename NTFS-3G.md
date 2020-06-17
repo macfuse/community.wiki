@@ -105,7 +105,19 @@ sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs.orig" "/Volumes/Macintosh HD/sbin
 - Unlock this volume with command `diskutil apfs unlockVolume disk2s1`
 - Go to system folder `sbin` with command `cd "/Volumes/Macintosh HD/sbin"`
 - Backup apple original mount_ntfs use command `mv mount_ntfs mount_ntfs.orig`
-- Set NTFS 3G as default mount_ntfs with command `ln -s "/Volumes/Macintosh HD/usr/local/sbin/mount_ntfs" mount_ntfs`
+- Set NTFS 3G as default mount_ntfs with command:
+  ```bash
+  cat > mount_ntfs << 'EOF'
+  #!/bin/sh
+  # fall back to the system version if ntfs-3g is gone.
+  if [ -x /usr/local/sbin/mount_ntfs ]; then
+    exec /usr/local/sbin/mount_ntfs "$@"
+  else
+    exec /sbin/mount_ntfs.orig "$@"
+  fi
+  EOF
+  chmod +x mount_ntfs
+  ```
 - You can re-enable SIP with command `csrutil enable`
 - Reboot to normal mac
 
