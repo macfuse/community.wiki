@@ -190,3 +190,7 @@ Besides any other file-system-specific compile- or configure-time options, you m
     CFLAGS="-D_FILE_OFFSET_BITS=64 -D_DARWIN_USE_64_BIT_INODE" ./configure --prefix=/usr/local
 
 "FUSE for OS X" installs a `fuse.pc` file in `/usr/local/lib/pkgconfig/`. This, in conjunction with the `pkg-config` program, will automatically cause `-D_FILE_OFFSET_BITS=64 -D_DARWIN_USE_64_BIT_INODE` to be included in `CFLAGS`. If your particular installation of `pkg-config` (say, through MacPorts) does not look under `/usr/local/lib/pkgconfig/` by default, you can set the environment variable `PKG_CONFIG_PATH` to `/usr/local/lib/pkgconfig`.
+
+### 5.2. MacOS does not understand when I tells it that an extended attribute does not exist. What to do?
+
+Read [the manual](https://www.unix.com/man-page/osx/2/GETXATTR/)! Unlike Linux, macOS defines `ENOATTR` to be different from `ENODATA`. Fix your code.
