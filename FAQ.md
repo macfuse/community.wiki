@@ -194,3 +194,11 @@ Besides any other file-system-specific compile- or configure-time options, you m
 ### 5.2. MacOS does not understand when I tells it that an extended attribute does not exist. What to do?
 
 Read [the manual](https://www.unix.com/man-page/osx/2/GETXATTR/)! Unlike Linux, macOS defines `ENOATTR` to be different from `ENODATA`. Fix your code.
+
+Since Linux removed the definition for `ENOATTR`, you will need to do this:
+
+```C
+#ifndef ENOATTR
+#define ENOATTR ENODATA
+#endif
+```
