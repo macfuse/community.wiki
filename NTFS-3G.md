@@ -143,5 +143,6 @@ Yes! There are actually two approaches to removing them:
 
 The `mount_ntfs` script comes with its own bunch of default options that you can change.
 
-**Note:** AppleDouble files are meant for storing extended attributes like advanced ACL permissions when there is none. If you turn it off without an adequate xattr mechanism, [stuff can fail](https://github.com/osxfuse/osxfuse/issues/519).
+**Note:** AppleDouble files are meant for storing extended attributes like advanced ACL permissions (-o extended_security`) when there is none. If you turn it off without an adequate xattr mechanism, [stuff can fail](https://github.com/osxfuse/osxfuse/issues/519).
 
+**Note 2:** NTFS-3G had [a bug](https://github.com/osxfuse/osxfuse/issues/704) that prevents macOS from understanding when an attribute is missing. A fix is available, but is yet to be included in a release.
