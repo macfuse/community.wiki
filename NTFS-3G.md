@@ -2,7 +2,7 @@
 
 NTFS-3G is an open source cross-platform implementation of the Microsoft Windows NTFS file system with read-write support.
 
-Please note that NTFS-3G and FUSE for macOS are independent projects. Should you run into NTFS-3G related issues please post the issues on the NTFS-3G support forum at http://tuxera.com/forum/viewforum.php?f=7.
+Please note that NTFS-3G and FUSE for macOS are independent projects. Should you run into NTFS-3G related issues please post the issues on the [Tuxera NTFS-3G support forum](http://tuxera.com/forum/viewforum.php?f=7) (inactive) or the [SourceForge mailing list](https://sourceforge.net/p/ntfs-3g/mailman/ntfs-3g-devel/) (more technical).
 
 ## Installation
 
