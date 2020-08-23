@@ -9,9 +9,9 @@ Please note that NTFS-3G and FUSE for macOS are independent projects. Should you
   * [Uninstallation](#uninstallation)
     + [Auto-mount NTFS volumes in read-write mode on macOS 10.15 Catalina](#auto-mount-ntfs-volumes-in-read-write-mode-on-macos-1015-catalina)
   * [Frequently Asked Questions](#frequently-asked-questions)
-    + [1. Why is NTFS-3G's write performance so poor?](#1-why-is-ntfs-3g-s-write-performance-so-poor-)
-    + [2. After installing NTFS-3G, my Boot Camp volume stopped showing up in the "Startup Disk" preference pane. Is reinstalling macOS, Boot Camp, and Windows the only recourse?](#2-after-installing-ntfs-3g--my-boot-camp-volume-stopped-showing-up-in-the--startup-disk--preference-pane-is-reinstalling-macos--boot-camp--and-windows-the-only-recourse-)
-    + [3. I don't like the AppleDouble `._` files on my NTFS drive. Can I turn that off?](#3-i-don-t-like-the-appledouble-----files-on-my-ntfs-drive-can-i-turn-that-off-)
+    + [1. Why is NTFS-3G's write performance so poor?](#1-why-is-ntfs-3gs-write-performance-so-poor)
+    + [2. After installing NTFS-3G, my Boot Camp volume stopped showing up in the "Startup Disk" preference pane. Is reinstalling macOS, Boot Camp, and Windows the only recourse?](#2-after-installing-ntfs-3g-my-boot-camp-volume-stopped-showing-up-in-the-startup-disk-preference-pane-is-reinstalling-macos-boot-camp-and-windows-the-only-recourse)
+    + [3. I don't like the AppleDouble `._` files on my NTFS drive. Can I turn that off?](3-i-dont-like-the-appledouble-_-files-on-my-ntfs-drive-can-i-turn-that-off)
 
 ## Installation
 
