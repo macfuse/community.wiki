@@ -31,7 +31,7 @@ After installing NTFS-3G you can manually mount NTFS volumes in read-write mode 
 
 ```bash
 # unmount if necessary
-sudo diskutil unmount /dev/disk1
+sudo diskutil unmount /dev/disk1s1
 # mount with ntfs-3g
 sudo mkdir /Volumes/NTFS
 sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -o local -o allow_other -o auto_xattr -o auto_cache
