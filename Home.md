@@ -17,4 +17,4 @@ As a user, installing the macFUSE software package will let you use any third-pa
 * [[NTFS-3G]]
 
 ## macFuse File Systems in the Wild
-[[List of Fuse For OS X File Systems]]
+[[List of macFUSE File Systems]]
