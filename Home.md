@@ -10,7 +10,7 @@ As a user, installing the macFUSE software package will let you use any third-pa
 * [Index](https://github.com/osxfuse/osxfuse/wiki/_pages) of all wiki pages
 
 
-## Popular "FUSE for OS X" File Systems
+## Popular macFUSE File Systems
 
 * [[SSHFS]]
 * [[EXT]]
