@@ -32,7 +32,7 @@ See question 2.3 for instructions on how to uninstall macFUSE.
 
 ### 1.4. I am experiencing serious problems (fill in details of serious problems here) right after I installed macFUSE. What can I do?
 
-Circumstantial evidence such as "right after I installed 'FUSE for OSX'" is unfortunately not enough to go on. To realize why macFUSE *cannot* cause the kind of problems people sometimes ascribe to it, you need to understand *what* macFUSE is, and just as importantly, what it is *not*.
+Circumstantial evidence such as "right after I installed 'macFUSE'" is unfortunately not enough to go on. To realize why macFUSE *cannot* cause the kind of problems people sometimes ascribe to it, you need to understand *what* macFUSE is, and just as importantly, what it is *not*.
 
 macFUSE is not an application. It is not a background process. It is not something that launches automatically at boot time or any other time. It does not configure, reconfigure, or modify the normal working of OS X by itself. It does not alter settings of any OS X components besides placing its preference pane for System Preferences to use.
 
@@ -42,7 +42,7 @@ The macFUSE kernel extension is *not* loaded automatically at boot time or any o
 
 The macFUSE updater runs only when explicitly asked by the user, say, by going to the macFUSE preference pane.
 
-With this context, even if "it happened right after/only when you installed 'FUSE for OS X'", macFUSE cannot do things such as the following:
+With this context, even if "it happened right after/only when you installed 'macFUSE'", macFUSE cannot do things such as the following:
 
 * Affect the display
 * Affect wireless networking
