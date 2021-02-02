@@ -2,6 +2,9 @@
 !Link
 !Description
 |-
+|[https://github.com/whoozle/android-file-transfer-linux APFS]
+|FUSE driver for the new Apple File System.
+|-
 |[[SSHFS]]  
 |SSH File System
 |- 
