@@ -2,7 +2,7 @@
 !Link
 !Description
 |-
-|[https://github.com/whoozle/android-file-transfer-linux APFS]
+|[https://github.com/sgan81/apfs-fuse APFS]
 |FUSE driver for the new Apple File System.
 |-
 |[[SSHFS]]  
@@ -17,7 +17,7 @@
 |[[XFS]] 
 |XFS on OS X
 |-
-|[[procfs]]
+|[https://github.com/alexchandel/procfs procfs]
 |
 |- 
 |[https://github.com/whoozle/android-file-transfer-linux MTP (Android Phones)]
