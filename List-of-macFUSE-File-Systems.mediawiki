@@ -58,4 +58,7 @@
 |-
 |[https://rclone.org/ rclone]
 | Rclone is an open source CLI based program which supports mounting (and transfering data to and from) over 40 cloud providers, including Google Drive, Dropbox, S3, Azure, Google Cloud storage, Box, etc
+|-
+|[https://bindfs.org/ bindfs]
+| Mount a directory to another location and alter permission bits. 
 |}
