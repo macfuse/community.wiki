@@ -59,7 +59,7 @@ struct FSPersonality {
   // In bytes, I think.
   var FSFormatMaximumSize: Integer
   var FSFormatMinimumSize: Integer
-  // Unknown type, but known to be a key in fsproperties.h. Need more observation.
+  // Unknown type [feels like Bool], but known to be a key in fsproperties.h. Need more observation.
   var FSFormatInteractive: Any
 }
 ```
