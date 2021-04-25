@@ -5,7 +5,7 @@ NTFS-3G is an open source cross-platform implementation of the Microsoft Windows
 Please note that NTFS-3G and FUSE for macOS are independent projects. Should you run into NTFS-3G related issues please post the issues on the [Tuxera NTFS-3G support forum](http://tuxera.com/forum/viewforum.php?f=7) (inactive) or the [SourceForge mailing list](https://sourceforge.net/p/ntfs-3g/mailman/ntfs-3g-devel/).
 
   * [Installation](#installation)
-    + [Auto-mount NTFS volumes in read-write mode](#auto-mount-ntfs-volumes-in-read-write-mode)
+  * [Auto-mount NTFS volumes in read-write mode](#auto-mount-ntfs-volumes-in-read-write-mode)
   * [Uninstallation](#uninstallation)
     + [Auto-mount NTFS volumes in read-write mode on macOS 10.15 Catalina](#auto-mount-ntfs-volumes-in-read-write-mode-on-macos-1015-catalina)
   * [Frequently Asked Questions](#frequently-asked-questions)
@@ -39,71 +39,25 @@ sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -o local -o allow_other -
 sudo /usr/local/bin/mount_ntfs /dev/disk1s1 /Volumes/NTFS
 ```
 
-### Auto-mount NTFS volumes in read-write mode
+## Auto-mount NTFS volumes in read-write mode
 
-Even though you have installed NTFS-3G, newly connected NTFS volumes will still be auto-mounted in read-only mode. To change this you need to replace Apple's NTFS mount tool `/sbin/mount_ntfs` with the one provided by NTFS-3G.
+Even though you have installed NTFS-3G, newly connected NTFS volumes will still be auto-mounted in read-only mode using the original driver. To change this you need to replace Apple's NTFS mount tool `/sbin/mount_ntfs` with the one provided by NTFS-3G.
 
 **It is important that you understand the security implications of what you are about to do. The mount tool is executed with root permissions. This means that NTFS-3G's mount tool will be executed with root permissions, too. Due to the way Homebrew installs software packages, NTFS-3G's mount tool is not protected from being tampered with by unprivileged attackers, essentially giving those attackers root access to your Mac. This is a major security risk. You have been warned.**
 
-[See the guide for macOS 10.15 - Catalina](#auto-mount-ntfs-volumes-in-read-write-mode-on-macos-1015-catalina)
-<details>
- <summary>SIP notes</summary>
+The System Integrity Protection (SIP) system on Catalina (10.15+) prevents the modification of system files, including `/sbin`, by default. (It does not protect against the issue mentioned above.) As a result, the replacement will be done in recovery mode. See https://support.apple.com/en-us/HT201314 for details on how to start the recovery system. **We do not yet know how to work with Big Sur's SSV.** *Again, tempering with system files is risky and probably bricky. DO NOT proceed if you have trouble understanding ANY of the commands. *
 
-On OS X El Capitan files in the `/sbin` directory are protected from being tampered with by a new security feature called System Integrity Protection (SIP). SIP does not protect you against the security threat outlined above.
-
-To replace `/sbin/mount_ntfs` with the version provided by NTFS-3G you will need to reboot your Mac in recovery mode before proceeding. See https://support.apple.com/en-us/HT201314 for details on how to start the recovery system.
-</details>
-
-Once in recovery mode open a new Terminal window from the Utilities menu.
-If volume is APFS, then it will need to be unlocked to install `mount_ntfs`. Let's assume that `Macintosh HD` is identified as `disk1s1`.
-
-```sh
-diskutil list
-diskutil apfs unlockVolume disk1s1
-```
-
-To replace Apple's NTFS mount tool with the one provided by NTFS-3G execute the following commands in Terminal. This will back up the original mount tool to `/Volumes/Macintosh HD/sbin/mount_ntfs.orig`.
-
-```sh
-sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs" "/Volumes/Macintosh HD/sbin/mount_ntfs.orig"
-sudo ln -s /usr/local/sbin/mount_ntfs "/Volumes/Macintosh HD/sbin/mount_ntfs"
-```
-
-## Uninstallation
-
-To uninstall NTFS-3G, open a Terminal prompt and enter the following:
-
-```sh
-brew uninstall ntfs-3g
-```
-
-If you have replaced Apple's NTFS mount tool `/sbin/mount_ntfs` with the one provided by NTFS-3G to auto-mount NTFS volumes in read-write mode you will need to restore the original mount tool. 
-
-<details>
- <summary>SIP notes</summary>
-On OS X El Capitan files in the `/sbin` directory are protected from being tampered with by a new security feature called System Integrity Protection (SIP). You will need to reboot your Mac in recovery mode before proceeding. See above for details.
-</details>
-
-To restore Apple's NTFS mount tool execute the following command in Terminal.
-
-```sh
-sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs.orig" "/Volumes/Macintosh HD/sbin/mount_ntfs"
-```
-
-### Auto-mount NTFS volumes in read-write mode on macOS 10.15 Catalina
-
-**This is a advanced guide. If you can't use Terminal please STOPPPPPPP**
-
-- Reboot macOS to Recovery Mode (Turn on your Mac and immediately press and hold Command (⌘)-R.)
-- Disable `SIP` with command `csrutil disable`, you need to reboot mac device. Please note reboot to Recovery Mode
-- Open Terminal in Recovery Mode from `Menu bar` -> Utilities -> Terminal
-- Get list disk available with command `diskutil list`
-- Please flow a label `(synthesized)` - this is disk installed macOS. See `NAME` column, a name as `Macintosh HD - Data` - this is a general name, it can unlike your mac device.
-- See `IDENTIFIER` in this row. A identifier like `disk2s1`
-- Unlock this volume with command `diskutil apfs unlockVolume disk2s1`
-- Go to system folder `sbin` with command `cd "/Volumes/Macintosh HD/sbin"`
-- Backup apple original mount_ntfs use command `mv mount_ntfs mount_ntfs.orig`
-- Set NTFS 3G as default mount_ntfs with command:
+1. Reboot to Recovery mode. (Turn on your Mac and immediately press and hold Command (⌘)-R.)
+2. Disable SIP if macOS is Catalina or newer. Run `csrutil disable`, and reboot to recovery mode again.
+3. Open Terminal in Recovery Mode from `Menu bar` -> Utilities -> Terminal
+4. Unlock the system volume if it is APFS:
+   1. Run `diskutil list`.
+   2. Find the volume labelled `(synthesized)`. That would be the one with macOS installed. Note its `IDENTIFIER` (something like `disk2s1`).
+   3. Unlock the volume with `diskutil apfs unlockVolume [volume-identifier]`.
+5. Go to the `sbin` of the system folder with `cd "/Volumes/Macintosh HD/sbin"`.
+   - The Volume name might be different if you have changed it. Again, run `diskutil list` to figure out the name.
+6. Back up the original mount_ntfs using `mv mount_ntfs mount_ntfs.orig`.
+7. Make NTFS-3G the default `mount_ntfs` by running:
   ```bash
   cat > mount_ntfs << 'EOF'
   #!/bin/sh
@@ -116,8 +70,31 @@ sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs.orig" "/Volumes/Macintosh HD/sbin
   EOF
   chmod +x mount_ntfs
   ```
-- You can re-enable SIP with command `csrutil enable`
-- Reboot to normal mac
+8. If you want to re-enable SIP, run `csrutil enable`.
+9. Reboot and test.
+
+
+
+## Uninstallation
+
+To uninstall NTFS-3G, open a Terminal prompt and enter the following:
+
+```sh
+brew uninstall ntfs-3g
+```
+
+If you have replaced Apple's NTFS mount tool `/sbin/mount_ntfs` with the one provided by NTFS-3G to auto-mount NTFS volumes in read-write mode you will need to restore the original mount tool.
+
+<details>
+ <summary>SIP notes</summary>
+On OS X El Capitan files in the `/sbin` directory are protected from being tampered with by a new security feature called System Integrity Protection (SIP). You will need to reboot your Mac in recovery mode before proceeding. See above for details.
+</details>
+
+To restore Apple's NTFS mount tool execute the following command in Terminal.
+
+```sh
+sudo mv "/Volumes/Macintosh HD/sbin/mount_ntfs.orig" "/Volumes/Macintosh HD/sbin/mount_ntfs"
+```
 
 ## Frequently Asked Questions
 
