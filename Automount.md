@@ -44,23 +44,23 @@ struct FSPersonality {
   var FSSubType: Integer
 
   // Utils: See notes on probe.
-  var FSFormatExecutable: String
-  var FSFormatArguments: String
-  var FSMountExecutable: String
-  var FSMountArguments: String
-  var FSRepairExecutable: String
-  var FSRepairArguments: String
-  var FSVerificationExecutable: String
-  var FSVerificationArguments: String
+  var FSFormatExecutable: String?
+  var FSFormatArguments: String?
+  var FSMountExecutable: String?
+  var FSMountArguments: String?
+  var FSRepairExecutable: String?
+  var FSRepairArguments: Stringv
+  var FSVerificationExecutable: String?
+  var FSVerificationArguments: String?
 
   // Format options.
   // Probably defines the MBR partition type on format.
-  var FSFormatContentMask: String
+  var FSFormatContentMask: String?
   // In bytes, I think.
-  var FSFormatMaximumSize: Integer
-  var FSFormatMinimumSize: Integer
+  var FSFormatMaximumSize: Integer?
+  var FSFormatMinimumSize: Integer?
   // Unknown type [feels like Bool], but known to be a key in fsproperties.h. Need more observation.
-  var FSFormatInteractive: Any
+  var FSFormatInteractive: Any?
 }
 ```
 
