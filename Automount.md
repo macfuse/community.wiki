@@ -29,7 +29,7 @@ struct FSMediaType {
   var FSProbeOrder: Integer
 }
 struct FSMediaProperties {
-  // If present, filter for matching GUID or MBR partition type name [IOFDiskPartitionScheme.cpp].
+  // If present, filter for matching GUID or MBR partition type name [IOFDiskPartitionScheme.h].
   var Content_Hint: String?
   // Whether to apply test to partitions or the entire disk. Defaults to false for both.
   var Leaf: Bool?
