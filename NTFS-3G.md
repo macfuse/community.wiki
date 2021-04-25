@@ -73,9 +73,16 @@ The System Integrity Protection (SIP) system on Catalina (10.15.x) prevents the 
 9. Reboot and test.
 
 ### Big Sur and the SSV
-Big Sur has the Sealed System Volume system, which means the system will be very angry if any of the files are changed: it can only be placated by an upgrade or an OS installer. It will still run, but [everything "sensitive" is disabled](https://www.reddit.com/r/apple/comments/k416xs/is_big_surs_system_volume_sealed/ge7lh4p/). It should be interesting to see how Tuxera NTFS works around this issue.
+Big Sur has the Sealed System Volume system replacing the SIP. It is much stricter: the system will be very angry if any of the files are changed. It will still run, but [everything "sensitive" is disabled](https://www.reddit.com/r/apple/comments/k416xs/is_big_surs_system_volume_sealed/ge7lh4p/). The [unlocking command](https://eclecticlight.co/2020/06/25/big-surs-signed-system-volume-added-security-protection/) is different, so you are unlikely to shoot yourself in the foot by mistake.
 
-The SSV system replaces SIP. The [unlocking command](https://eclecticlight.co/2020/06/25/big-surs-signed-system-volume-added-security-protection/) is different, so you are unlikely to shoot yourself in the foot by mistake.
+It should be interesting to see how Tuxera NTFS works around this issue. Basically, it installs a bog-standard FS as `/Library/Filesystems/tuxera_ntfs.fs`.
+  * There is a `PkgInfo` specifing the fs bundle type, but `CFBundlePackageType` probably makes it irrelevant.
+  * The plist layout is largely comparable with [ntfs.fs/Info.plist](https://opensource.apple.com/source/ntfs/ntfs-105.40.1/ntfs.fs/Info.plist.auto.html).
+    * The FS runs a `tuxera_ntfs.util -p` to probe according to the plist's `FSMediaTypes`.
+    * The plist specifies `FSPersonalities` for the mount and fsck tools.
+  * There is no documentation on what any of these means, but the libc source code does contain these FS property names in `fsproperties.h`.
+
+It should be possible to make a similar FS bundle relative easily.
 
 ## Uninstallation
 
