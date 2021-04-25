@@ -1,6 +1,6 @@
 *This page describes the general automount mechanism of macOS, and how it may apply to filesystems that use osxfuse.*
 
-The automount mechanism of macOS operates through *filesystem bundles* specifying rules to probe, mount, and fix _physical_ filesystems. They are located in `/Library/Filesystems/*.fs`, and the crux of it lies in, as with other Bundles, `Contents/Info.plist`.
+The automount mechanism of macOS operates through **filesystem bundles** specifying rules to probe, mount, and fix __physical__ filesystems. They are located in `/Library/Filesystems/*.fs`, and the crux of it lies in, as with other Bundles, `Contents/Info.plist`.
 
 ## Data structures: The filesystem properties of Info.plist
 To define a bundle as a filesystem bundle, the following information is needed under the top-level plist:
