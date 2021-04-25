@@ -49,7 +49,7 @@ struct FSPersonality {
   var FSMountExecutable: String?
   var FSMountArguments: String?
   var FSRepairExecutable: String?
-  var FSRepairArguments: Stringv
+  var FSRepairArguments: String?
   var FSVerificationExecutable: String?
   var FSVerificationArguments: String?
 
