@@ -72,7 +72,8 @@ The System Integrity Protection (SIP) system on Catalina (10.15+) prevents the m
 8. If you want to re-enable SIP, run `csrutil enable`.
 9. Reboot and test.
 
-
+### Big Sur and the SSV
+Big Sur has the Sealed System Volume system, which means the system will be very angry if any of the files are changed: it can only be placated by an upgrade or an OS installer. It will still run, but [everything "sensitive" is disabled](https://www.reddit.com/r/apple/comments/k416xs/is_big_surs_system_volume_sealed/ge7lh4p/). It should be interesting to see how Tuxera NTFS works around this issue.
 
 ## Uninstallation
 
