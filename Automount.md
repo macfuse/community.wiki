@@ -5,7 +5,7 @@ The automount mechanism of macOS operates through **filesystem bundles** specify
 ## Data structures: The filesystem properties of Info.plist
 To define a bundle as a filesystem bundle, the following information is needed under the top-level plist:
 
-```
+```plist
 <key>CFBundlePackageType</key>
 <string>fs  </string>
 <key>CFBundleSignature</key>
