@@ -118,4 +118,4 @@ Yes! There are actually two approaches to removing them:
 
 **Note:** AppleDouble files are meant for storing extended attributes like advanced ACL permissions and Spotlight tags when there is no xattr support. If you turn AppleDouble off without an adequate xattr mechanism, [stuff can fail](https://github.com/osxfuse/osxfuse/issues/519).
 
-**Note 2:** NTFS-3G had [a bug](https://github.com/osxfuse/osxfuse/issues/704) that prevents macOS from understanding when an attribute is missing. A fix is available, but it is yet to be included in a release.
+**Note 2:** NTFS-3G had [a bug](https://github.com/osxfuse/osxfuse/issues/704) that prevents macOS from understanding when an attribute is missing. A fix is available, but the brew people do not want to package the Advanced Release.
