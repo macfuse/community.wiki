@@ -44,10 +44,10 @@ Even though you have installed NTFS-3G, newly connected NTFS volumes will still 
 
 **It is important that you understand the security implications of what you are about to do. The mount tool is executed with root permissions. This means that NTFS-3G's mount tool will be executed with root permissions, too. Due to the way Homebrew installs software packages, NTFS-3G's mount tool is not protected from being tampered with by unprivileged attackers, essentially giving those attackers root access to your Mac. This is a major security risk. You have been warned.**
 
-The System Integrity Protection (SIP) system on Catalina (10.15+) prevents the modification of system files, including `/sbin`, by default. (It does not protect against the issue mentioned above.) As a result, the replacement will be done in recovery mode. See https://support.apple.com/en-us/HT201314 for details on how to start the recovery system. **We do not yet know how to work with Big Sur's SSV.** *Again, tempering with system files is risky and probably bricky. DO NOT proceed if you have trouble understanding ANY of the commands.*
+The System Integrity Protection (SIP) system on Catalina (10.15.x) prevents the modification of system files, including `/sbin`, by default. (It does not protect against the issue mentioned above.) As a result, the replacement will be done in recovery mode. See https://support.apple.com/en-us/HT201314 for details on how to start the recovery system. **We do not yet know how to work with Big Sur's SSV.** *Again, tempering with system files is risky and probably bricky. DO NOT proceed if you have trouble understanding ANY of the commands.*
 
 1. Reboot to Recovery mode. (Turn on your Mac and immediately press and hold Command (⌘)-R.)
-2. Disable SIP if macOS is Catalina or newer. Run `csrutil disable`, and reboot to recovery mode again.
+2. Disable SIP if macOS is Catalina. Run `csrutil disable`, and reboot to recovery mode again.
 3. Open Terminal in Recovery Mode from `Menu bar` -> Utilities -> Terminal
 4. Unlock the system volume if it is APFS:
    1. Run `diskutil list`.
@@ -74,6 +74,8 @@ The System Integrity Protection (SIP) system on Catalina (10.15+) prevents the m
 
 ### Big Sur and the SSV
 Big Sur has the Sealed System Volume system, which means the system will be very angry if any of the files are changed: it can only be placated by an upgrade or an OS installer. It will still run, but [everything "sensitive" is disabled](https://www.reddit.com/r/apple/comments/k416xs/is_big_surs_system_volume_sealed/ge7lh4p/). It should be interesting to see how Tuxera NTFS works around this issue.
+
+The SSV system replaces SIP. The [unlocking command](https://eclecticlight.co/2020/06/25/big-surs-signed-system-volume-added-security-protection/) is different, so you are unlikely to shoot yourself in the foot by mistake.
 
 ## Uninstallation
 
