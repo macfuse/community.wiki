@@ -40,7 +40,7 @@ struct FSMediaProperties {
 typealias FSPersonalities = [String: FSPersonality]
 struct FSPersonality {
   var FSName: String
-  // Seems to specify which FSName to use when there are multiple personalities.
+  // Index to identify a personality when there are multiple, so a name can be chosen.
   var FSSubType: Integer
 
   // Utils: See notes on probe.
