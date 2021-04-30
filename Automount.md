@@ -1,6 +1,6 @@
 *This page describes the general automount mechanism of macOS, and how it may apply to filesystems that use osxfuse.*
 
-The automount mechanism of macOS operates through **filesystem bundles** specifying rules to probe, mount, and fix __physical__ filesystems. They are located in `/Library/Filesystems/*.fs`, and the crux of it lies in, as with other Bundles, `Contents/Info.plist`.
+The automount mechanism of macOS operates through **filesystem bundles** specifying rules to probe, mount, and fix __physical__ filesystems. They are located in `/Library/Filesystems/*.fs`, and the crux of it lies in, as with other [Bundles](https://en.wikipedia.org/wiki/Bundle_(macOS)), `Contents/Info.plist`.
 
 ## Data structures: The filesystem properties of Info.plist
 To define a bundle as a filesystem bundle, the following information is needed under the top-level plist:
@@ -65,6 +65,11 @@ struct FSPersonality {
 ```
 
 (This part is not written as a plist for obvious reasons.)
+
+## Other stuff in the bundle Contents
+Most filesystems have a way to change the mount icon of the fs. It's probably done via a manual call of the `setIcon(_:forFile:options:)` API in AppKit. osxfuse makes it open to change via [volicon](https://github.com/osxfuse/osxfuse/wiki/Mount-options#volicon). With no icons, the `.VolumeIcon.icns` should take over.
+
+The FS bundle does not directly have an executable under `MacOS` like kexts and apps do. Instead, all executables are placed under `Resources`, and all plist arguments above are relative to `Resources`.
 
 ## Open questions
 1. osxfuse already pretends to be its own fs via [`fusefs.fs`](https://github.com/osxfuse/support/blob/master/osxfusefs/osxfusefs-Info.plist). Can we still make a `foo.fs` that calls it? (Would it cause some logical error somewhere down the line?) Or should we edit its `Info.plist` instead?
