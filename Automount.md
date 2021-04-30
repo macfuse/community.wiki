@@ -62,8 +62,17 @@ struct FSPersonality {
   // In bytes, I think.
   var FSFormatMaximumSize: Integer?
   var FSFormatMinimumSize: Integer?
-  // Unknown type [feels like Bool], but known to be a key in fsproperties.h. Need more observation.
-  var FSFormatInteractive: Any?
+  // Unknown purpose, udf.fs.
+  var FSFormatInteractive: Bool?
+
+  // Set for Encrypted APFS and HFS. Probably goes with FSVerificationExecutable.
+  var FSLiveVerificationArguments: String?
+  // No idea which executable.
+  var FSXMLOutputArgument: String?
+  // Only seen for HFS and APFS. Obvious meaning, not-so-obvious implications.
+  var FSfileObjectsAreCasePreserving: Bool?
+  var FSfileObjectsAreCaseSensitive: Bool?
+  var FSvolumeNameIsCasePreserving: Bool?
 }
 ```
 
