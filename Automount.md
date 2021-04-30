@@ -1,6 +1,6 @@
 *This page describes the general automount mechanism of macOS, and how it may apply to filesystems that use osxfuse.*
 
-The automount mechanism of macOS operates through **filesystem bundles** specifying rules to probe, mount, and fix __physical__ filesystems. They are located in `/Library/Filesystems/*.fs`, and the crux of it lies in, as with other [Bundles](https://en.wikipedia.org/wiki/Bundle_(macOS)), `Contents/Info.plist`.
+The automount mechanism of macOS operates through **filesystem bundles** specifying rules to probe, mount, and fix __physical__ filesystems. They are located in `/Library/Filesystems/*.fs` (or the `/System` equivalent for built-in ones), and the crux of it lies in, as with other [Bundles](https://en.wikipedia.org/wiki/Bundle_(macOS)), `Contents/Info.plist`.
 
 ## Data structures: The filesystem properties of Info.plist
 To define a bundle as a filesystem bundle, the following information is needed under the top-level plist:
@@ -74,3 +74,7 @@ The FS bundle does not directly have an executable under `MacOS` like kexts and 
 ## Open questions
 1. osxfuse already pretends to be its own fs via [`fusefs.fs`](https://github.com/osxfuse/support/blob/master/osxfusefs/osxfusefs-Info.plist). Can we still make a `foo.fs` that calls it? (Would it cause some logical error somewhere down the line?) Or must we patch its `Info.plist` instead?
 2. How is the mapping between `FSMediaTypes` and `FSPersonalities` defined? As in, how does the system know which personality to use after a MediaType probe hits?
+
+## Appendix A. What about Network Filesystems?
+
+Network filesystems reside in `/Library/Filesystems/NetFSPlugins/*.bundle`, and are *bona fide* plug-ins (loadable bundles). Techie from the cradle has [an article on how these really work](http://techiesfromthecradle.blogspot.com/2012/10/macosx-fuse-ssh-finder-and-other-goodies.html). You will need to write a little bit of C to make it work; the ones in `/Systems` are as usual good examples.
