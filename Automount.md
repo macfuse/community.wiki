@@ -67,4 +67,4 @@ struct FSPersonality {
 (This part is not written as a plist for obvious reasons.)
 
 ## Open questions
-1. osxfuse already pretends to be its own fs via [`fusefs.fs`](https://github.com/osxfuse/support/blob/master/osxfusefs/osxfusefs-Info.plist). Can we still let things that build on it get automounted this way?
+1. osxfuse already pretends to be its own fs via [`fusefs.fs`](https://github.com/osxfuse/support/blob/master/osxfusefs/osxfusefs-Info.plist). Can we make a `foo.fs` that calls it? Or should we edit its `Info.plist` instead>
