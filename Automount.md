@@ -73,3 +73,4 @@ The FS bundle does not directly have an executable under `MacOS` like kexts and 
 
 ## Open questions
 1. osxfuse already pretends to be its own fs via [`fusefs.fs`](https://github.com/osxfuse/support/blob/master/osxfusefs/osxfusefs-Info.plist). Can we still make a `foo.fs` that calls it? (Would it cause some logical error somewhere down the line?) Or should we patch its `Info.plist` instead?
+2. How is the mapping between `FSMediaTypes` and `FSPersonalities` defined? As in, how does the system know which personality to use after a MediaType probe hits?
