@@ -4,6 +4,7 @@ Please note that NTFS-3G and FUSE for macOS are independent projects. Should you
 
   * [Installation](#installation)
   * [Auto-mount NTFS volumes in read-write mode](#auto-mount-ntfs-volumes-in-read-write-mode)
+    + [Big Sur and the SSV](#big-sur-and-the-ssv)
   * [Uninstallation](#uninstallation)
   * [Frequently Asked Questions](#frequently-asked-questions)
     + [1. Why is NTFS-3G's write performance so poor?](#1-why-is-ntfs-3gs-write-performance-so-poor)
@@ -73,14 +74,7 @@ The System Integrity Protection (SIP) system on Catalina (10.15.x) prevents the 
 ### Big Sur and the SSV
 Big Sur has the Sealed System Volume system replacing the SIP. It is much stricter: the system will be very angry if any of the files are changed. It will still run, but [everything "sensitive" is disabled](https://www.reddit.com/r/apple/comments/k416xs/is_big_surs_system_volume_sealed/ge7lh4p/). The [unlocking command](https://eclecticlight.co/2020/06/25/big-surs-signed-system-volume-added-security-protection/) is different, so you are unlikely to accidentally break it.
 
-It should be interesting to see how Tuxera NTFS works around this issue. Basically, it installs a bog-standard FS as `/Library/Filesystems/tuxera_ntfs.fs`.
-  * There is a `PkgInfo` specifing the fs bundle type, but `CFBundlePackageType` probably makes it irrelevant.
-  * The plist layout is largely comparable with [ntfs.fs/Info.plist](https://opensource.apple.com/source/ntfs/ntfs-105.40.1/ntfs.fs/Info.plist.auto.html).
-    * The FS runs a `tuxera_ntfs.util -p` to probe according to the plist's `FSMediaTypes`.
-    * The plist specifies `FSPersonalities` for the mount and fsck tools.
-  * There is no documentation on what any of these means, but the libc source code does contain these FS property names in `fsproperties.h`.
-
-It should be possible to make a similar FS bundle relative easily.
+The big-brand filesystems don't have this issue because they have always handled [[Automount]] in the proper way: registering a different filesystem altogether.
 
 ## Uninstallation
 
