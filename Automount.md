@@ -24,6 +24,7 @@ struct FSMediaType {
   // Can be empty.
   var FSProbeArguments: String
   // Just executable name. Unknown what the PATH is relative to.
+  // See https://opensource.apple.com/source/ntfs/ntfs-94.200.1/util/ntfs.util.c.auto.html for expected behavior.
   var FSProbeExecutable: String
   // Presumably smaller means higher priority.
   var FSProbeOrder: Integer
