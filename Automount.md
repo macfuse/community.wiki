@@ -65,9 +65,9 @@ struct FSPersonality {
   // Unknown purpose, udf.fs.
   var FSFormatInteractive: Bool?
 
-  // Set for Encrypted APFS and HFS. Probably goes with FSVerificationExecutable.
+  // Set for Encrypted APFS and HFS. Goes with FSVerificationExecutable.
   var FSLiveVerificationArguments: String?
-  // No idea which executable.
+  // Goes with FSVerificationExecutable. Undocumented, but pretty obvious syntax. (It's a plist XML!)
   var FSXMLOutputArgument: String?
   // Only seen for HFS and APFS. Obvious meaning, not-so-obvious implications.
   var FSfileObjectsAreCasePreserving: Bool?
