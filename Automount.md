@@ -69,7 +69,7 @@ struct FSPersonality {
 ## Other Contents in the bundle 
 Most filesystems have a way to change the mount icon of the fs. It's probably done via a manual call of the `setIcon(_:forFile:options:)` API in AppKit (for volumes it's a bit more complex; see [fileicon](https://github.com/mklement0/fileicon/blob/master/bin/fileicon)). osxfuse makes it open to change via [volicon](https://github.com/osxfuse/osxfuse/wiki/Mount-options#volicon). With no icons, the `.VolumeIcon.icns` should take over.
 
-The FS bundle does not directly have an executable under `MacOS` like kexts and apps do. Instead, all executables are placed under `Resources`, and all plist arguments above are relative to `Resources`.
+The FS bundle does not directly have an executable under `MacOS` like kexts and apps do. Instead, all executables are placed under `Resources`, and the `PATH` for the plist executables above are prepended with it.
 
 ## Open questions
 1. osxfuse already pretends to be its own fs via [`fusefs.fs`](https://github.com/osxfuse/support/blob/master/osxfusefs/osxfusefs-Info.plist). Can we still make a `foo.fs` that calls it? (Would it cause some logical error somewhere down the line?) Or should we edit its `Info.plist` instead?
