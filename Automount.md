@@ -37,7 +37,9 @@ struct FSMediaProperties {
   var Whole: Bool?
 }
 
-// Usually only one dict member [fusefs.fs is an exception]. Defines actions and properties.
+// Usually only one dict member, but more complex cases exist (cd9660, hfs, fusefs...). Defines actions and properties.
+
+// Subtype is 
 typealias FSPersonalities = [String: FSPersonality]
 struct FSPersonality {
   var FSName: String
