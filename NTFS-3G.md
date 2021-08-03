@@ -19,10 +19,11 @@ First, download and install the latest release of FUSE for macOS from [http://os
 
 Then, if you don't have it yet, install the package manager "Homebrew" as described on https://brew.sh.
 
-Install NTFS-3G from Homebrew by opening a Terminal and entering the following command.
+Install NTFS-3G from Homebrew by opening a Terminal and entering the following commands. ([#818](https://github.com/osxfuse/osxfuse/issues/818))
 
 ```sh
-brew install ntfs-3g
+brew tap gromgit/homebrew-fuse
+brew install ntfs-3g-mac
 ```
 
 After installing NTFS-3G you can manually mount NTFS volumes in read-write mode by executing the following commands in Terminal. Replace `/dev/disk1s1` with the actual NTFS partition you want to mount. You can find the partition name using `diskutil list`.
