@@ -63,7 +63,7 @@ Note: macFUSE refers to the official version that can be downloaded from this we
 ### 2.1. What is the recommended way to install macFUSE?
 
 The recommended way to install macFUSE is to download the latest
-"macfuse-{version}.dmg" available from https://osxfuse.github.com/ and double-clicking on "Install macFUSE {version}". 
+"macfuse-{version}.dmg" available from https://osxfuse.github.io/ and double-clicking on "Install macFUSE {version}". 
 
 [ [[OSXFUSE_DMG.png|align=center|height=150px]]](OSXFUSE_DMG.png)
 
