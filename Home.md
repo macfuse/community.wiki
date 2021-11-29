@@ -15,6 +15,7 @@ As a user, installing the macFUSE software package will let you use any third-pa
 * [[SSHFS]]
 * [[EXT]]
 * [[NTFS-3G]]
+* [OXFS](https://oxfs.github.io/oxfs/)
 
 ## macFuse File Systems in the Wild
 [[List of macFUSE File Systems]]
