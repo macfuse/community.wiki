@@ -53,6 +53,7 @@ The System Integrity Protection (SIP) system on Catalina (10.15.x) prevents the 
    1. Run `diskutil list`.
    2. Find the volume labelled `(synthesized)`. That would be the one with macOS installed. Note its `IDENTIFIER` (something like `disk2s1`).
    3. Unlock the volume with `diskutil apfs unlockVolume [volume-identifier]`.
+   4. Remount the volume in read-write with `mount -u -w "/Volumes/Your_Volume_Name"` ie `mount -u -w "/Volumes/Macintosh HD"`.
 5. Go to the `sbin` of the system folder with `cd "/Volumes/Macintosh HD/sbin"`.
    - The Volume name might be different if you have changed it. Again, run `diskutil list` to figure out the name.
 6. Back up the original mount_ntfs using `mv mount_ntfs mount_ntfs.orig`.
