@@ -57,8 +57,14 @@
 |SeaweedFS is a simple and highly scalable distributed file system, to store and serve billions of files fast! SeaweedFS implements an object store with O(1) disk seek and an optional Filer with POSIX interface, supporting S3 API, Rack-Aware Erasure Coding for warm storage, FUSE mount, Hadoop compatible, WebDAV.
 |-
 |[https://rclone.org/ rclone]
-| Rclone is an open source CLI based program which supports mounting (and transfering data to and from) over 40 cloud providers, including Google Drive, Dropbox, S3, Azure, Google Cloud storage, Box, etc
+|Rclone is an open source CLI based program which supports mounting (and transfering data to and from) over 40 cloud providers, including Google Drive, Dropbox, S3, Azure, Google Cloud storage, Box, etc
 |-
 |[https://bindfs.org/ bindfs]
 | Mount a directory to another location and alter permission bits. 
+|-
+|[https://github.com/keybase/client/tree/master/go/kbfs KBFS]
+|Officially supported [https://book.keybase.io/docs/files Keybase Filesystem client], a fully encrypted remote filesystem solution, part of the free and open-source [https://keybase.io Keybase] suite of encryption tools. This client allows you to mount KBFS as a proper filesystem at some mountpoint on your local device (by default, <code>/Volumes/Keybase (username)/</code>). It communicates locally with the Keybase service, and remotely with three types of KBFS servers (block servers, metadata servers, and key servers).
+====Notes====
+# Although the documentation still mentions the codebase as being in 'alpha' stage, it has long ago matured to a fully developed solution; it's just the documentation that wasn't (yet) updated (at the time of writing).
+# The [https://keybase.io/docs/the_app/install_macos Keybase installer] comes with its own macFUSE port, (allegedly) based on the 3.x codebase, but there are command-line flags to get it working with a system-based macFUSE installation.
 |}
