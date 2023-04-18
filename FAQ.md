@@ -30,6 +30,22 @@ The `macfuse.fs` bundle in turn contains most of the core macFUSE software. Besi
 
 See question 2.3 for instructions on how to uninstall macFUSE.
 
+### 1.3. How do I verify the integrity of the release assets with PGP/GPG?
+
+You'll notice that there is a SHA256 checksum file and a PGP/GPG signature alongside [the assets for each release](https://github.com/osxfuse/osxfuse/releases). The `.sha256` file is used to verify that the release files haven't been altered, and the `.sha256.sig` file is how you know that the checksum file itself hasn't been altered.
+
+![Screenshot of the 'Releases' section of the macFUSE GitHub project, with a colored box highlighting the SHA256 checksum and GPG signature file](https://user-images.githubusercontent.com/4009681/232862416-b7e56218-76ae-461a-8db0-ec171f11c9d9.png)
+
+Here are the basic steps, assuming you have `gpg` and `curl` available on your Mac, _e.g._, from [Homebrew](https://brew.sh/) or [MacPorts](https://www.macports.org/):
+
+```
+curl https://osxfuse.github.io/static/53C918C1A2818875.asc | gpg --import
+gpg --verify macfuse*.sig
+shasum -a 256 -c macfuse*.sha256
+```
+
+See [#859](https://github.com/osxfuse/osxfuse/issues/859#issuecomment-979270537) for more context.
+
 ### 1.4. I am experiencing serious problems (fill in details of serious problems here) right after I installed macFUSE. What can I do?
 
 Circumstantial evidence such as "right after I installed 'macFUSE'" is unfortunately not enough to go on. To realize why macFUSE *cannot* cause the kind of problems people sometimes ascribe to it, you need to understand *what* macFUSE is, and just as importantly, what it is *not*.
