@@ -32,11 +32,11 @@ See question 2.3 for instructions on how to uninstall macFUSE.
 
 ### 1.3. How do I verify the integrity of the release assets with PGP/GPG?
 
-You'll notice that there is a SHA256 checksum file and a PGP/GPG signature alongside [the assets for each release](https://github.com/osxfuse/osxfuse/releases). The `.sha256` file is used to verify that the release files haven't been altered, and the `.sha256.sig` file is how you know that the checksum file itself hasn't been altered.
+You'll notice that there is a SHA256 checksum file and a PGP/GPG signature alongside [the assets for each release](https://github.com/osxfuse/osxfuse/releases). The `.sha256` file is used to verify that the release files haven't been altered or corrupted. The `.sha256.sig` file is how you know the checksum file itself hasn't been altered, having been "signed" with the developer's private key.
 
 ![Screenshot of the 'Releases' section of the macFUSE GitHub project, with a colored box highlighting the SHA256 checksum and GPG signature file](https://user-images.githubusercontent.com/4009681/232862416-b7e56218-76ae-461a-8db0-ec171f11c9d9.png)
 
-Here are the basic steps, assuming you have `gpg` and `curl` available on your Mac, _e.g._, from [Homebrew](https://brew.sh/) or [MacPorts](https://www.macports.org/):
+In order to verify the signature of the checksum file, you'll need to obtain the developer's public key. Here are the basic steps, assuming you have `gpg` and `curl` available on your Mac, _e.g._, from [Homebrew](https://brew.sh/) or [MacPorts](https://www.macports.org/):
 
 ```
 curl https://osxfuse.github.io/static/53C918C1A2818875.asc | gpg --import
