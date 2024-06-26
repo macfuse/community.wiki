@@ -3,6 +3,7 @@ NTFS-3G is an open source cross-platform implementation of the Microsoft Windows
 Please note that NTFS-3G and FUSE for macOS are independent projects. Should you run into NTFS-3G related issues please post the issues on [Tuxera NTFS-3G](https://github.com/tuxera/ntfs-3g) or [homebrew-fuse](https://github.com/gromgit/homebrew-fuse).
 
   * [Installation](#installation)
+  * [Auto-remount NTFS volumes in read-write mode without tampering with the system volume](#auto-remount-ntfs-volumes-in-read-write-mode-without-tampering-with-the-system-volume)
   * [Auto-mount NTFS volumes in read-write mode](#auto-mount-ntfs-volumes-in-read-write-mode)
     + [Big Sur and the SSV](#big-sur-and-the-ssv)
   * [Uninstallation](#uninstallation)
@@ -37,6 +38,114 @@ sudo /usr/local/bin/ntfs-3g /dev/disk1s1 /Volumes/NTFS -o local -o allow_other -
 # alternatively...
 sudo /usr/local/sbin/mount_ntfs /dev/disk1s1 /Volumes/NTFS
 ```
+
+## Auto-remount NTFS volumes in read-write mode without tampering with the system volume
+
+`launchd` can run a script after a mount, which means that every read-only mounted NTFS volume can be automatically remounted as read-write. Here's an example of such a script:
+
+```sh
+#!/usr/bin/env zsh
+
+emulate -L zsh
+set -euo pipefail -o nullglob
+umask 0022
+
+readonly TMP_PREFIX=/tmp/ntfs-remount-rw
+readonly LOGFILE="$TMP_PREFIX-$$.log"
+
+log() {
+    local time
+    time="$(date -Iseconds)"
+    printf '%s: %s\n' "$time" "$1" | tee -a "$LOGFILE"
+}
+
+# Expand trap right away.
+# shellcheck disable=SC2064
+trap "log '$0:a:t FINISHED WITH ERROR'" ZERR
+
+release_lock() {
+    local -r device="$1" lock_file="$2"
+    rm "$lock_file"
+    log "Released the lock for $device"
+}
+
+ntfs_remount_rw() {
+    local -r device="$1" dev_name="$1:t"
+    local -r lock_file="$TMP_PREFIX-$dev_name.lock"
+    if ( set -o noclobber && printf '%s\n' "$$" > "$lock_file" ); then (
+        # Expand trap right away.
+        # shellcheck disable=SC2064
+        trap "release_lock '$device' '$lock_file'" INT EXIT ZERR
+
+        log "Acquired a lock for $device"
+
+        # Verify that device is still mounted as NTFS.
+        local still_ntfs=0
+        still_ntfs="$(mount -t ntfs | { grep -c "$device" || :; })"
+        if (( still_ntfs == 1 )); then
+            log "$device is still mounted as NTFS after lock acquisition"
+
+            local dev_info mnt_point
+            dev_info="$(diskutil info -plist "$device")"
+            mnt_point="$(plutil -extract MountPoint raw - <<< "$dev_info")"
+            log "$device mount point is '$mnt_point'"
+
+            diskutil unmount "$device"
+            log "$device was unmounted"
+
+            sudo /opt/homebrew/sbin/mount_ntfs -o nodev,nosuid,noexec "$device" "$mnt_point"
+            log "Successfully remounted $device"
+        else
+            log "$device was probably already remounted"
+        fi
+    ) else
+        log "Failed to acquire a lock for $device"
+    fi
+}
+
+main() {
+    log "About to remount all NTFS volumes as read-write"
+
+    local device
+    mount -t ntfs | cut -d' ' -f1 | while read -r device; do
+        log "Attempting to remount $device"
+        ntfs_remount_rw "$device"
+    done
+}
+
+main
+```
+
+When the above script is called, it iterates over all NTFS volumes currently mounted, and remounts them read-write with the help of `/opt/homebrew/sbin/mount_ntfs`. The script attempts to avoid remounting the same volume twice (e.g. when the script was invoked the second time while the previous remount hasn't been finished yet) by checking for the presence of `/tmp/ntfs-remount-rw-DEVICE_NAME.lock` file. Script operation are logged to `stdout` and to `/tmp/ntfs-remount-rw-SCRIPT_PID.log`.
+
+In order to launch the above script automatically on mount:
+1. Copy the content of the script to `/opt/ntfs-remount-rw.sh`.
+2. Create `/Library/LaunchAgents/ntfs-remount-rw.plist` with the following content:
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple Inc//DTD PLIST 1.0//EN"
+                          "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+     <dict>
+       <key>Label</key>
+       <string>ntfs-remount-rw</string>
+       <key>Program</key>
+       <string>/opt/ntfs-remount-rw.sh</string>
+       <key>StartOnMount</key>
+       <true/>
+     </dict>
+   </plist>
+   ```
+3. Grant all users the right to run `/opt/homebrew/sbin/mount_ntfs` by creating `/etc/sudoers.d/ntfs-remount-rw` with the following content:
+   ```
+   ALL ALL = NOPASSWD: /opt/homebrew/sbin/mount_ntfs \
+                       ^-o nodev\,nosuid\,noexec /dev/disk[0-9]+(s[0-9]+){0,2} /Volumes/[^/]+$
+   ```
+   **WARNING**: After this step, `/opt/homebrew/sbin/mount_ntfs` can be executed as root by any user. Due to the way Homebrew installs software packages, `/opt/homebrew/sbin/mount_ntfs` is not protected from being tampered with by unprivileged attackers, **essentially giving those attackers root access to your Mac**. Since the automatic remounting requires the right to run `/opt/homebrew/sbin/mount_ntfs` as root to be given to all users, **the method presented here is no more secure than replacing the system's `/sbin/mount_ntfs`**.
+4. Either reboot the system or start the launch agent with:
+   ```sh
+   launchctl load -w /Library/LaunchAgents/ntfs-remount-rw.plist
+   ```
 
 ## Auto-mount NTFS volumes in read-write mode
 
