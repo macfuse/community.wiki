@@ -141,7 +141,7 @@ In order to launch the above script automatically on mount:
    ALL ALL = NOPASSWD: /opt/homebrew/sbin/mount_ntfs \
                        ^-o nodev\,nosuid\,noexec /dev/disk[0-9]+(s[0-9]+){0,2} /Volumes/[^/]+$
    ```
-   **WARNING**: After this step, `/opt/homebrew/sbin/mount_ntfs` can be executed as root by any user. Due to the way Homebrew installs software packages, `/opt/homebrew/sbin/mount_ntfs` is not protected from being tampered with by unprivileged attackers, **essentially giving those attackers root access to your Mac**. Since the automatic remounting requires the right to run `/opt/homebrew/sbin/mount_ntfs` as root to be given to all users, **the method presented here is no more secure than replacing the system's `/sbin/mount_ntfs`**.
+   **WARNING**: After this step, `/opt/homebrew/sbin/mount_ntfs` can be executed as root by any user. Due to the way Homebrew installs software packages, `/opt/homebrew/sbin/mount_ntfs` is not protected from being tampered by unprivileged attackers, **essentially giving those attackers root access to your Mac**. Since the automatic remounting requires the right to run `/opt/homebrew/sbin/mount_ntfs` as root to be given to all users, **the method presented here is no more secure than replacing the system's `/sbin/mount_ntfs`**.
 4. Either reboot the system or start the launch agent with:
    ```sh
    launchctl load -w /Library/LaunchAgents/ntfs-remount-rw.plist
