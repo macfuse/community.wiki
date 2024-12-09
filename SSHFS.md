@@ -1,40 +1,6 @@
 # SSHFS
 
-## Installation ##
-
-An easy-to-use installer package for the latest version of SSHFS can be downloaded from the SSHFS repository's [download section](https://github.com/osxfuse/sshfs/releases). It supports Mac OS X 10.5 (Intel, PowerPC) and later. 
-
-Note: This build of SSHFS is based on the "FUSE for OS X" software, that is not contained in the installer package and has to be installed separately. The latest release of "FUSE for OS X" can be downloaded from http://osxfuse.github.io.
-
-After the installation user has to create a folder, mount point, on their host machines.
-Then in terminal execute the command:
-
-    sshfs username@server:/path-on-server/ ~/path-to-mount-point
-
-Navigate to the previous created folder (mount point). Folder icon should have changed and the folder is now containing the files and folders of the remote machine.
-
-### Macfusion
-
-To use [Macfusion](http://macfusionapp.org/) with the newer "FUSE for OS X"-based version of SSHFS, put Macfusion in your Applications folder and run the following commands in Terminal. See 3. under "Frequently Asked Questions" for more information as to why you might want to use Macfusion.
-
-    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/Resources
-    mv sshfs-static sshfs-static.orig
-    ln -s /usr/local/bin/sshfs sshfs-static
-
-To revert the changes and use the old MacFUSE-based version of SSHFS that ships with Macfusion, run:
-
-    cd /Applications/Macfusion.app/Contents/PlugIns/sshfs.mfplugin/Contents/Resources
-    mv -f sshfs-static.orig sshfs-static
-
-
-## Uninstallation
-
-SSHFS does not come with an uninstaller. To manually remove SSHFS run the following commands in Terminal:
-
-    sudo rm /usr/local/bin/sshfs
-    sudo rm /usr/local/share/man/man1/sshfs.1
-    sudo pkgutil --forget com.github.osxfuse.pkg.SSHFS
-
+See https://github.com/macfuse/macfuse/wiki/File-Systems-%E2%80%90-SSHFS
 
 ## Frequently Asked Questions
 
@@ -55,11 +21,3 @@ If you are developing a "FUSE for OS X" file system and you want to handle such 
 ### 2. SSHFS is not reporting the correct "disk space" for the remote "volume"? It seems to have 1,07 TB (1000 GiB) or some such number hardcoded.
 
 Yes, indeed. Remember that there really is not an SSHFS "volume" per se: SSHFS just uses SFTP to provide an apparently local view of a remote _directory_. SFTP does not give you disk usage or availability for such a remote _directory_, so SSHFS does not really have a choice but to cook up some value.
-
-### 3. Is there an graphical user interface for SSHFS that allows me to create favorites and store my passwords in Keychain?
-
-"FUSE for OS X"-based versions of SSHFS can be used with [Macfusion](http://macfusionapp.org/). Macfusion is a graphical user interface that includes the MacFUSE-based file systems SSHFS and CurlFtpFS. It allows you to create favorites and to store your passwords in your Keychain. To set up Macfusion to use a "FUSE for OS X"-based version of SSHFS instead of the older MacFUSE-based one that is shipping with it, see section "Installation".    
-
-### 4. I have found a bug in SSHFS. Where should I report it?
-
-Please open an "issue" in the the [issue tracker](https://github.com/osxfuse/sshfs/issues) of the SSHFS repository or post your findings to the ["FUSE for OS X" Google Group](https://groups.google.com/forum/#!forum/osxfuse-group).  
