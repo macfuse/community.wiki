@@ -16,11 +16,11 @@ Please note that NTFS-3G and FUSE for macOS are independent projects. Should you
 
 **The following instructions assume that you know how to use Terminal. Doing this the wrong way could damage your operating system.**
 
-First, download and install the latest release of FUSE for macOS from [http://osxfuse.github.io](http://osxfuse.github.io). You will need at least version 3.0.
+First, download and install the latest release of FUSE for macOS from [http://macfuse.github.io](http://macfuse.github.io). You will need at least version 3.0.
 
 Then, if you don't have it yet, install the package manager "Homebrew" as described on https://brew.sh.
 
-Install NTFS-3G from Homebrew by opening a Terminal and entering the following commands. ([#818](https://github.com/osxfuse/osxfuse/issues/818))
+Install NTFS-3G from Homebrew by opening a Terminal and entering the following commands. ([#818](https://github.com/macfuse/macfuse/issues/818))
 
 ```sh
 brew tap gromgit/homebrew-fuse
