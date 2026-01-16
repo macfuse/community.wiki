@@ -24,7 +24,7 @@
 |
 |- 
 |[[EXT]]  
-|EXT File System
+|Fuse-ext2 is an EXT2/EXT3/EXT4 filesystem
 |
 |-
 |[https://bitbucket.org/agalanin/fuse-zip fuse-zip]
