@@ -1,77 +1,100 @@
-{| 
+{|class="wikitable sortable"
 !Link
 !Description
 |Tested with*
 |-
-|[https://github.com/sgan81/apfs-fuse APFS]
-|FUSE driver for the new Apple File System.
-|-
-|[[SSHFS]]  
-|SSH File System
-|- 
-|[[EXT]]  
-|EXT File System
-|macOS 15
-|- 
-|[[NTFS-3G]] 
-|NTFS on OS X
-|-
-|[[XFS]] 
-|XFS on OS X
-|-
-|[https://github.com/alexchandel/procfs procfs]
-|
-|- 
-|[https://github.com/whoozle/android-file-transfer-linux MTP (Android Phones)]
-|
-|-
 |[[AccessibilityFS]]
 | 
-|-
-|[[LoopbackFS]]
 |
 |-
-|[[SpotlightFS]]
+|[https://github.com/sgan81/apfs-fuse APFS]
+|FUSE driver for the new Apple File System.
 |
 |-
-|[[YouTubeFs]]
+|[https://bindfs.org/ bindfs]
+| Mount a directory to another location and alter permission bits. 
 |
 |-
 |[[Codex VFS]]
 |
+|
 |-
-|[[CryFS]]
+|[https://github.com/cryfs/cryfs CryFS]
 |Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored as one or tens of thousands of evenly sized chunk files.  Its own (encrypted) database is used to map directories and files to the chunk files on the underlying filesystem, an indirection that makes some operations relatively slow, but provides superior obfuscation of the sizes of the files stored and the hierarchy they are stored in. https://www.cryfs.org/ and https://github.com/cryfs/cryfs
-|-
-|[[gocryptfs]]
-|Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored in its own encrypted file.  File and directory names are also encrypted.  Directory hierarchy, file sizes and POSIX file attributes are not obfuscated. Relatively fast. macOS support is still experimental as of v1.2. https://nuetzlich.net/gocryptfs/ and https://github.com/rfjakob/gocryptfs
-|-
-|[https://github.com/0x09/hfsfuse hfsfuse]
-|Provides support for the HFS+ file system (not for the original HFS file system - currently [https://www.mars.org/home/rob/proj/hfs/ hfsutils] provides a solution) 
-|-
-|[https://moosefs.com/download/ MooseFS]
-|Client for distributed POSIX compatible file system
+|
+|- 
+|[[EXT]]  
+|EXT File System
+|macOS 15
 |-
 |[https://bitbucket.org/agalanin/fuse-zip fuse-zip]
 |Mount zip files, even write to them
+|
+|-
+|[https://github.com/rfjakob/gocryptfs gocryptfs]
+|Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored in its own encrypted file.  File and directory names are also encrypted.  Directory hierarchy, file sizes and POSIX file attributes are not obfuscated. Relatively fast. macOS support is still experimental as of v1.2. https://nuetzlich.net/gocryptfs/ and https://github.com/rfjakob/gocryptfs
+|
+|-
+|[https://github.com/0x09/hfsfuse hfsfuse]
+|Provides support for the HFS+ file system (not for the original HFS file system - currently [https://www.mars.org/home/rob/proj/hfs/ hfsutils] provides a solution) 
+|
 |-
 |[https://juicefs.com/ JuiceFS]
 |A file system using object storage services as the backend. It's designed to be POSIX compatible, with fast implementation for common operations like ls, grep, find, etc. Compression is enabled by default using zstd and encryption can be enabled on demand.
-|-
-|[https://github.com/chrislusf/seaweedfs SeaweedFS]
-|SeaweedFS is a simple and highly scalable distributed file system, to store and serve billions of files fast! SeaweedFS implements an object store with O(1) disk seek and an optional Filer with POSIX interface, supporting S3 API, Rack-Aware Erasure Coding for warm storage, FUSE mount, Hadoop compatible, WebDAV.
-|-
-|[https://rclone.org/ rclone]
-|Rclone is an open source CLI based program which supports mounting (and transfering data to and from) over 40 cloud providers, including Google Drive, Dropbox, S3, Azure, Google Cloud storage, Box, etc
-|-
-|[https://bindfs.org/ bindfs]
-| Mount a directory to another location and alter permission bits. 
+|
 |-
 |[https://github.com/keybase/client/tree/master/go/kbfs KBFS]
 |Officially supported [https://book.keybase.io/docs/files Keybase Filesystem client], a fully encrypted remote filesystem solution, part of the free and open-source [https://keybase.io Keybase] suite of encryption tools. This client allows you to mount KBFS as a proper filesystem at some mountpoint on your local device (by default, <code>/Volumes/Keybase (username)/</code>). It communicates locally with the Keybase service, and remotely with three types of KBFS servers (block servers, metadata servers, and key servers).
 ====Notes====
 # Although the documentation still mentions the codebase as being in 'alpha' stage, it has long ago matured to a fully developed solution; it's just the documentation that wasn't (yet) updated (at the time of writing).
 # The [https://keybase.io/docs/the_app/install_macos Keybase installer] comes with its own macFUSE port, (allegedly) based on the 3.x codebase, but there are command-line flags to get it working with a system-based macFUSE installation.
+|
+|-
+|[https://github.com/macfuse/demo LoopbackFS]
+|Demo filesystem, for macFUSE file system developers
+|
+|-
+|[https://moosefs.com/download/ MooseFS]
+|Client for distributed POSIX compatible file system
+|
+|- 
+|[https://github.com/whoozle/android-file-transfer-linux MTP (Android Phones)]
+|
+|
+|- 
+|[[NTFS-3G]] 
+|NTFS on OS X
+|
+|-
+|[https://github.com/alexchandel/procfs procfs]
+|
+|
+|-
+|[https://rclone.org/ rclone]
+|Rclone is an open source CLI based program which supports mounting (and transfering data to and from) over 40 cloud providers, including Google Drive, Dropbox, S3, Azure, Google Cloud storage, Box, etc
+|
+|-
+|[https://github.com/chrislusf/seaweedfs SeaweedFS]
+|SeaweedFS is a simple and highly scalable distributed file system, to store and serve billions of files fast! SeaweedFS implements an object store with O(1) disk seek and an optional Filer with POSIX interface, supporting S3 API, Rack-Aware Erasure Coding for warm storage, FUSE mount, Hadoop compatible, WebDAV.
+|
+|-
+|[[SpotlightFS]]
+|
+|
+|-
+|[[SSHFS]]  
+|SSH File System
+|
+|-
+|[[XFS]] 
+|XFS on OS X
+|
+|-
+|[[YouTubeFs]]
+|
+|
 |}
 
 *Indicated which versions of macOS this has been tested to work with.
+
+Please maintain the list in alphabetical order
