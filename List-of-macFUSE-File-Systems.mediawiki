@@ -126,4 +126,6 @@
 *Indicated which versions of macOS this has been tested to work with.
 
 
-Please maintain the list in alphabetical order. Project activity states last checked 2026-01-16
+Please maintain the list in alphabetical order. 
+
+Project activity states last checked 2026-01-16
