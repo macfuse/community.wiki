@@ -7,7 +7,7 @@
 |[[AccessibilityFS]]
 | 
 |
-|
+| Disappeared
 |-
 |[https://github.com/sgan81/apfs-fuse APFS]
 |FUSE driver for the new Apple File System.
