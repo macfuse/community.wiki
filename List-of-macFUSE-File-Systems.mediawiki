@@ -1,7 +1,7 @@
 {|class="wikitable sortable"
 !Link
 !Description
-|Tested with*
+|Compatibel OS
 |-
 |[[AccessibilityFS]]
 | 
@@ -25,7 +25,7 @@
 |- 
 |[[EXT]]  
 |EXT File System
-|macOS 15
+|15
 |-
 |[https://bitbucket.org/agalanin/fuse-zip fuse-zip]
 |Mount zip files, even write to them
