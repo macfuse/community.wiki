@@ -59,11 +59,15 @@
 |
 |- 
 |[https://github.com/whoozle/android-file-transfer-linux MTP (Android Phones)]
-|
+|macFUSE wrapper of the Android File Transfer for Linux (and macOS!).
 |
 |- 
 |[[NTFS-3G]] 
 |NTFS on OS X
+|
+|-
+|[[OXFS]]
+| Oxfs is a user-space network file system similar to SSHFS, and the underlying data transfer is based on the SFTP protocol
 |
 |-
 |[https://github.com/alexchandel/procfs procfs]
