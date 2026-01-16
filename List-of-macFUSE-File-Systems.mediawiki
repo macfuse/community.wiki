@@ -1,6 +1,7 @@
 {| 
 !Link
 !Description
+|Tested with*
 |-
 |[https://github.com/sgan81/apfs-fuse APFS]
 |FUSE driver for the new Apple File System.
@@ -10,6 +11,7 @@
 |- 
 |[[EXT]]  
 |EXT File System
+|macOS 15
 |- 
 |[[NTFS-3G]] 
 |NTFS on OS X
@@ -71,3 +73,5 @@
 # Although the documentation still mentions the codebase as being in 'alpha' stage, it has long ago matured to a fully developed solution; it's just the documentation that wasn't (yet) updated (at the time of writing).
 # The [https://keybase.io/docs/the_app/install_macos Keybase installer] comes with its own macFUSE port, (allegedly) based on the 3.x codebase, but there are command-line flags to get it working with a system-based macFUSE installation.
 |}
+
+*Indicated which versions of macOS this has been tested to work with.
