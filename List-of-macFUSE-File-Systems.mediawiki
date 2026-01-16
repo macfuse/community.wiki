@@ -1,7 +1,7 @@
 {|class="wikitable sortable"
 !Link
 !Description
-|Compatibel OS
+|Compatible OS
 |-
 |[[AccessibilityFS]]
 | 
@@ -100,5 +100,6 @@
 |}
 
 *Indicated which versions of macOS this has been tested to work with.
+
 
 Please maintain the list in alphabetical order
