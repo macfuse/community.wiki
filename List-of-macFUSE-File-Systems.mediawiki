@@ -44,6 +44,9 @@
 |[[gocryptfs]]
 |Mount an unencrypted version of a directory tree that is actually stored using modern encryption primitives.  Each file is stored in its own encrypted file.  File and directory names are also encrypted.  Directory hierarchy, file sizes and POSIX file attributes are not obfuscated. Relatively fast. macOS support is still experimental as of v1.2. https://nuetzlich.net/gocryptfs/ and https://github.com/rfjakob/gocryptfs
 |-
+|[https://github.com/0x09/hfsfuse hfsfuse]
+|Provides support for the HFS+ file system (not for the original HFS file system - currently [https://www.mars.org/home/rob/proj/hfs/ hfsutils] provides a solution) 
+|-
 |[https://moosefs.com/download/ MooseFS]
 |Client for distributed POSIX compatible file system
 |-
