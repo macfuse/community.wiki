@@ -30,12 +30,12 @@
 | Active
 |- 
 |[[EXT]]  
-|Fuse-ext2 is an EXT2/EXT3/EXT4 filesystem
+|Fuse-ext2 is an EXT2/EXT3/EXT4 filesystem - [https://github.com/alperakcan/fuse-ext2 Source on GitHub]
 |
 | Inactive
 |-
 |[https://bitbucket.org/agalanin/fuse-zip fuse-zip]
-|Mount zip files, even write to them
+|Mount zip files, even write to them - [https://bitbucket.org/agalanin/fuse-zip Source on BitBucket]
 |
 | Inactive
 |-
@@ -50,7 +50,7 @@
 | Active
 |-
 |[https://juicefs.com/ JuiceFS]
-|A file system using object storage services as the backend. It's designed to be POSIX compatible, with fast implementation for common operations like ls, grep, find, etc. Compression is enabled by default using zstd and encryption can be enabled on demand.
+|A file system using object storage services as the backend. It's designed to be POSIX compatible, with fast implementation for common operations like ls, grep, find, etc. Compression is enabled by default using zstd and encryption can be enabled on demand. - [https://github.com/juicedata/juicefs Source on GitHub]
 |
 | Active
 |-
@@ -59,6 +59,8 @@
 ====Notes====
 # Although the documentation still mentions the codebase as being in 'alpha' stage, it has long ago matured to a fully developed solution; it's just the documentation that wasn't (yet) updated (at the time of writing).
 # The [https://keybase.io/docs/the_app/install_macos Keybase installer] comes with its own macFUSE port, (allegedly) based on the 3.x codebase, but there are command-line flags to get it working with a system-based macFUSE installation.
+
+[https://github.com/keybase/client/tree/master/osx Source on GitHub]
 |
 | Active
 |-
@@ -98,7 +100,7 @@
 |
 |-
 |[https://github.com/chrislusf/seaweedfs SeaweedFS]
-|SeaweedFS is a simple and highly scalable distributed file system, to store and serve billions of files fast! SeaweedFS implements an object store with O(1) disk seek and an optional Filer with POSIX interface, supporting S3 API, Rack-Aware Erasure Coding for warm storage, FUSE mount, Hadoop compatible, WebDAV.
+|SeaweedFS is a simple and highly scalable distributed file system, to store and serve billions of files fast! SeaweedFS implements an object store with O(1) disk seek and an optional Filer with POSIX interface, supporting S3 API, Rack-Aware Erasure Coding for warm storage, FUSE mount, Hadoop compatible, WebDAV. - [https://github.com/chrislusf/seaweedfs Source on GitHub]
 |
 | Active
 |-
@@ -118,7 +120,7 @@
 |
 |-
 |[[YouTubeFs]]
-|
+|[https://github.com/robertkeizer/youtubefs Source on GitHub], but archived
 |
 | Inactive
 |}
