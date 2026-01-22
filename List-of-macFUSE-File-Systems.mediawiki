@@ -5,7 +5,7 @@
 |Maintenence State
 |-
 |[[AccessibilityFS]]
-| 
+|''Seems to have been part of the MacFUSE code base, but it is unclear to it status''
 |
 | Disappeared
 |-
@@ -20,7 +20,7 @@
 | Active
 |-
 |[[Codex VFS]]
-|
+|''Unknown project location or source location''
 |
 |
 |-
@@ -105,7 +105,7 @@
 | Active
 |-
 |[[SpotlightFS]]
-|
+|''Seems to have been part of the MacFUSE code base, but it is unclear to it status''
 |
 |
 |-
