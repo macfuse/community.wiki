@@ -64,6 +64,12 @@
 |
 | Active
 |-
+|-
+|[https://github.com/KeibiSoft/KeibiDrop KEIBIDROP]
+|Peer-to-peer encrypted file system that mounts a remote peer as a local folder using FUSE (macFUSE on macOS, WinFsp on Windows, fuse3 on Linux). Enables cross-platform bidirectional on-demand file streaming between devices, where each peer’s shared directory appears as a native filesystem that can be browsed, edited, and used by applications as if local. Includes automatic LAN discovery and secure relay-based connectivity over the internet.
+| macOS 26 (Tahoe)
+| Active
+|-
 |[https://github.com/macfuse/demo LoopbackFS]
 |Demo filesystem, for macFUSE file system developers
 |
